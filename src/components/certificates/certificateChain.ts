@@ -1,4 +1,4 @@
-import type { KeystoreCertificate } from './detailTypes';
+import type { KeystoreCertificate } from './certificateTypes';
 
 export interface CertificateChainNode {
   certificate: KeystoreCertificate;

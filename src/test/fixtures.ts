@@ -1,4 +1,8 @@
+import clusterSample from '../../sample.json';
+import type { ClusterSecret } from '../features/cluster/clusterCatalogTypes';
 import type { VaultCatalogItem } from '../features/vault/vault-view/catalogTypes';
+
+export const clusterCatalogFixture = clusterSample as ClusterSecret[];
 
 export const catalogFixture: VaultCatalogItem[] = [
   {

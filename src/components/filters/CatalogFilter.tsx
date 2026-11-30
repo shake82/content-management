@@ -1,15 +1,16 @@
 import { ActionIcon, TextInput, Tooltip } from '@mantine/core';
 import { IconSearch, IconX } from '@tabler/icons-react';
 
-interface VaultFilterProps {
+interface CatalogFilterProps {
+  label: string;
   value: string;
   onChange: (value: string) => void;
 }
 
-export function VaultFilter({ value, onChange }: VaultFilterProps) {
+export function CatalogFilter({ label, value, onChange }: CatalogFilterProps) {
   return (
     <TextInput
-      aria-label="Filter folders and records"
+      aria-label={label}
       placeholder="Filter this level"
       leftSection={<IconSearch size={17} />}
       rightSection={value ? (
@@ -21,7 +22,7 @@ export function VaultFilter({ value, onChange }: VaultFilterProps) {
       ) : undefined}
       value={value}
       onChange={(event) => onChange(event.currentTarget.value)}
-      className="vault-filter"
+      className="catalog-filter"
     />
   );
 }

@@ -1,9 +1,9 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { renderApp } from '../../../test/render';
+import { renderApp } from '../../test/render';
 import { CertificateDetailsModal } from './CertificateDetailsModal';
-import type { KeystoreCertificate } from '../common/detailTypes';
+import type { KeystoreCertificate } from './certificateTypes';
 
 const certificate: KeystoreCertificate = {
   shortName: 'Test cert',

@@ -1,4 +1,4 @@
-import type { KeystoreKeyEntry } from '../common/detailTypes';
+import type { KeystoreKeyEntry } from './certificateTypes';
 
 export function matchesKeystoreEntrySearch(entry: KeystoreKeyEntry | null, search: string) {
   if (!entry) return false;

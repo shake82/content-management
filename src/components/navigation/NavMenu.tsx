@@ -1,6 +1,8 @@
-import { Button, Menu, Stack } from '@mantine/core';
+import { Button, Indicator, Menu, Stack } from '@mantine/core';
 import { IconChevronDown } from '@tabler/icons-react';
+import { useId } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import type { IssueStatus } from '../../api/issueStatusApi';
 import {
   canAccess,
   directNavigationItems,
@@ -8,36 +10,57 @@ import {
   type NavigationItem,
 } from '../../app/navigation';
 import { useCurrentUser } from '../../features/user/useCurrentUser';
+import { issueSeverityColors } from '../certificates/issueSummary';
 
 interface NavMenuProps {
   orientation?: 'horizontal' | 'vertical';
   onNavigate?: () => void;
+  issueStatus?: IssueStatus;
 }
 
-export function NavMenu({ orientation = 'horizontal', onNavigate }: NavMenuProps) {
+export function NavMenu({ orientation = 'horizontal', onNavigate, issueStatus }: NavMenuProps) {
   const { pathname } = useLocation();
   const { data: currentUser } = useCurrentUser();
+  const menuId = useId();
   const vertical = orientation === 'vertical';
   const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
   const isVisible = (item: NavigationItem) => !item.permission || (currentUser && canAccess(currentUser, item.permission));
   const directLinks = directNavigationItems.filter(isVisible);
   const toolLinks = toolNavigationItems.filter(isVisible);
 
-  const linkButtons = directLinks.map((item) => (
-    <Button
-      component={Link}
-      to={item.to}
-      key={item.to}
-      variant={isActive(item.to) ? 'light' : 'subtle'}
-      color={isActive(item.to) ? 'blue' : 'gray'}
-      className="nav-button"
-      onClick={onNavigate}
-      fullWidth={vertical}
-      justify={vertical ? 'flex-start' : 'center'}
-    >
-      {item.label}
-    </Button>
-  ));
+  const linkButtons = directLinks.map((item) => {
+    const severity = item.issueFlag ? issueStatus?.[item.issueFlag] : null;
+    const color = severity ? issueSeverityColors[severity] : undefined;
+    const description = severity ? `Highest unresolved issue severity: ${severity}` : undefined;
+    const descriptionId = description ? `${menuId}-${item.issueFlag}` : undefined;
+    return (
+      <Indicator
+        key={item.to}
+        disabled={!severity}
+        color={color}
+        display="flex"
+        size={8}
+        offset={6}
+        zIndex={1}
+        styles={{ indicator: { pointerEvents: 'none' } }}
+      >
+        <Button
+          component={Link}
+          to={item.to}
+          variant={isActive(item.to) ? 'light' : 'subtle'}
+          color={isActive(item.to) ? 'blue' : 'gray'}
+          className="nav-button"
+          onClick={onNavigate}
+          fullWidth={vertical}
+          justify={vertical ? 'flex-start' : 'center'}
+          aria-describedby={descriptionId}
+        >
+          {item.label}
+          {description && <span hidden id={descriptionId}>{description}</span>}
+        </Button>
+      </Indicator>
+    );
+  });
 
   return (
     <Stack gap={4} className={vertical ? undefined : 'nav-menu-horizontal'}>

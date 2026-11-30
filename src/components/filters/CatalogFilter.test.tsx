@@ -1,13 +1,13 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { renderApp } from '../../../test/render';
-import { VaultFilter } from './VaultFilter';
+import { renderApp } from '../../test/render';
+import { CatalogFilter } from './CatalogFilter';
 
 it('reports and displays the current filter value', async () => {
   function Harness() {
     const [value, setValue] = useState('');
-    return <VaultFilter value={value} onChange={setValue} />;
+    return <CatalogFilter label="Filter folders and records" value={value} onChange={setValue} />;
   }
   renderApp(<Harness />);
 

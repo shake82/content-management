@@ -1,7 +1,4 @@
-export interface IssueSeveritySummary {
-  count: number;
-  issueCountsByType: Record<string, number>;
-}
+import type { IssueSummaryBySeverity } from '../../../components/certificates/issueSummary';
 
 export interface VaultCatalogItem {
   catalogId: number;
@@ -13,13 +10,13 @@ export interface VaultCatalogItem {
   secretSummary: {
     type: string;
     keyCountsByType: Record<string, number>;
-    issueSummaryBySeverity: Record<string, IssueSeveritySummary>;
+    issueSummaryBySeverity: IssueSummaryBySeverity;
   };
 }
 
 export interface VaultAggregateSummary {
   keyCountByType: Record<string, number>;
-  issueSummaryBySeverity: Record<string, IssueSeveritySummary>;
+  issueSummaryBySeverity: IssueSummaryBySeverity;
   itemCount: number;
   secretEngines: string[];
 }

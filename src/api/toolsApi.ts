@@ -1,4 +1,4 @@
-import type { KeystoreKeyEntry } from '../features/vault/common/detailTypes';
+import type { KeystoreKeyEntry } from '../components/certificates/certificateTypes';
 import type { ParseSecretRequest, ParsedSecretResponse } from '../features/tools/localCertViewer/localCertViewerTypes';
 import type {
   GenerateCertificateRequestPayload,

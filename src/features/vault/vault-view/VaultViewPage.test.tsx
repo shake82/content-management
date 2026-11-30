@@ -25,6 +25,7 @@ it('loads its folder from the URL and keeps breadcrumb navigation in sync', asyn
 
   expect(screen.getByRole('heading', { name: 'Vault View' })).toBeInTheDocument();
   expect(screen.getByLabelText('Current URL')).toHaveTextContent('/vault/engine-b/apps/dev/search');
+  expect(screen.getByRole('region', { name: 'Current folder summary' })).toHaveTextContent('1 stores');
   expect(screen.queryByRole('heading', { name: 'Folders' })).not.toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Key store records' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'View keystore #2' })).toHaveAttribute(

@@ -1,4 +1,5 @@
-import type { KeystoreKeyEntry } from '../../vault/common/detailTypes';
+import type { KeystoreKeyEntry } from '../../../components/certificates/certificateTypes';
+import type { IssueSeverity } from '../../../components/certificates/issueSummary';
 
 export type SecretSourceType = 'file' | 'text';
 
@@ -8,6 +9,6 @@ export type ParseSecretRequest =
 
 export interface ParsedSecretResponse {
   type: string;
-  issueSeveritySummary: Record<string, Record<string, number>>;
+  issueSeveritySummary: Partial<Record<IssueSeverity, Record<string, number>>>;
   keyEntries: KeystoreKeyEntry[];
 }

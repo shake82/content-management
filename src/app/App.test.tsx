@@ -12,6 +12,9 @@ import { App } from './App';
 vi.mock('../api/userApi', () => ({ getCurrentUser: vi.fn() }));
 vi.mock('../api/vaultApi', () => ({ getVaultCatalog: vi.fn() }));
 vi.mock('../api/certificateApi', () => ({ getCertificateCatalog: vi.fn() }));
+vi.mock('../api/issueStatusApi', () => ({
+  getIssueStatus: vi.fn().mockResolvedValue({ vaultIssues: null, clusterIssues: null }),
+}));
 
 it('redirects to the default Vault View and renders the application header', async () => {
   vi.mocked(getCurrentUser).mockResolvedValue({

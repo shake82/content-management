@@ -9,6 +9,9 @@ import { App } from './App';
 
 vi.mock('../api/userApi', () => ({ getCurrentUser: vi.fn() }));
 vi.mock('../api/vaultApi', () => ({ getVaultCatalog: vi.fn() }));
+vi.mock('../api/issueStatusApi', () => ({
+  getIssueStatus: vi.fn().mockResolvedValue({ vaultIssues: null, clusterIssues: null }),
+}));
 vi.mock('../api/stagingCertificateApi', () => ({
   getStagingCertificateKeys: vi.fn(),
   getStagingCertificateStatus: vi.fn(),

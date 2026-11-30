@@ -1,4 +1,4 @@
-import type { KeystoreCertificate } from './detailTypes';
+import type { KeystoreCertificate } from './certificateTypes';
 
 export type CertificateStatus = 'Expired' | 'Expiring' | 'Not Started' | 'Revoked';
 

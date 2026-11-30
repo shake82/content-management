@@ -1,5 +1,5 @@
 import { buildCertificateChain, getCertificateTitle } from './certificateChain';
-import type { KeystoreCertificate } from './detailTypes';
+import type { KeystoreCertificate } from './certificateTypes';
 
 const certificates: KeystoreCertificate[] = [
   {

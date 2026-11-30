@@ -1,16 +1,12 @@
 import { ActionIcon, Badge, Group, Table, Text, Tooltip } from '@mantine/core';
 import { IconChevronRight, IconFolder } from '@tabler/icons-react';
+import { IssueSummaryBadges } from '../../../components/certificates/IssueSummaryBadges';
 import type { VaultTreeNode } from './catalogTypes';
-import { IssueTooltipContent, issueSummaryTooltipItems } from '../common/IssueTooltipContent';
 
 interface VaultTableProps {
   folders: VaultTreeNode[];
   onOpen: (path: string) => void;
 }
-
-const severityColor: Record<string, string> = {
-  CRITICAL: 'red', HIGH: 'orange', MEDIUM: 'yellow', LOW: 'blue',
-};
 
 export function VaultTable({ folders, onOpen }: VaultTableProps) {
   return (
@@ -50,20 +46,7 @@ export function VaultTable({ folders, onOpen }: VaultTableProps) {
                 </Group>
               </Table.Td>
               <Table.Td>
-                <Group gap={5}>
-                  {Object.keys(folder.aggregate.issueSummaryBySeverity).length === 0 && <Text size="sm" c="green.7">Clear</Text>}
-                  {Object.entries(folder.aggregate.issueSummaryBySeverity).map(([severity, summary]) => (
-                    <Tooltip
-                      key={severity}
-                      multiline
-                      label={<IssueTooltipContent issues={issueSummaryTooltipItems(severity, summary.issueCountsByType)} />}
-                    >
-                      <Badge color={severityColor[severity] ?? 'gray'} variant="dot" size="sm" tabIndex={0}>
-                        {summary.count} {severity.toLocaleLowerCase()}
-                      </Badge>
-                    </Tooltip>
-                  ))}
-                </Group>
+                <IssueSummaryBadges summary={folder.aggregate.issueSummaryBySeverity} appearance="group" />
               </Table.Td>
               <Table.Td>
                 <Tooltip label={`Open ${folder.name}`}>

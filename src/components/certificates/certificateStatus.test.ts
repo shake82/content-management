@@ -1,5 +1,5 @@
 import { getCertificateStatuses } from './certificateStatus';
-import type { KeystoreCertificate } from './detailTypes';
+import type { KeystoreCertificate } from './certificateTypes';
 
 const certificate: KeystoreCertificate = {
   shortName: 'Certificate',

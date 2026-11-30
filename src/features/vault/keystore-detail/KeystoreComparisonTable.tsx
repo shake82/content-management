@@ -17,10 +17,10 @@ import {
 import { IconArrowLeft, IconChevronDown, IconChevronRight, IconSearch, IconX } from '@tabler/icons-react';
 import { Fragment, useState } from 'react';
 import { StatusView } from '../../../components/feedback/StatusView';
-import { CertificateTree } from '../common/CertificateTree';
-import type { KeystoreCertificate, KeystoreKeyEntry } from '../common/detailTypes';
-import { EntryValidity } from './EntryValidity';
-import { matchesKeystoreEntrySearch } from './keystoreEntrySearch';
+import { CertificateTree } from '../../../components/certificates/CertificateTree';
+import type { KeystoreCertificate, KeystoreKeyEntry } from '../../../components/certificates/certificateTypes';
+import { EntryValidity } from '../../../components/certificates/EntryValidity';
+import { matchesKeystoreEntrySearch } from '../../../components/certificates/keystoreEntrySearch';
 import { useKeystoreComparison } from './useKeystoreComparison';
 import type { KeystoreLocation } from '../common/keystoreLocation';
 

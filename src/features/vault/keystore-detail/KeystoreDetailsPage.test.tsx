@@ -181,8 +181,8 @@ it('shows the highest issue severity and lists each issue on a separate tooltip 
   expect(screen.getByText('HIGH').closest('[data-severity]')).toHaveAttribute('data-severity', 'HIGH');
   expect(screen.getByText('MEDIUM').closest('[data-severity]')).toHaveAttribute('data-severity', 'MEDIUM');
   await userEvent.hover(screen.getByText('HIGH'));
-  expect(await screen.findByText('MEDIUM: ExpiringCertificate')).toBeInTheDocument();
-  expect(await screen.findByText('HIGH: ExpiredCertificate')).toBeInTheDocument();
+  expect(await screen.findByText('MEDIUM: Expiring Certificate')).toBeInTheDocument();
+  expect(await screen.findByText('HIGH: Expired Certificate')).toBeInTheDocument();
 });
 
 it('searches key entries by certificate name, serial number, and subject', async () => {

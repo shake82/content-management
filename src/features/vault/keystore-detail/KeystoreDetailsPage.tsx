@@ -12,11 +12,11 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { routes, vaultPathRoute } from '../../../app/routes';
 import { StatusView } from '../../../components/feedback/StatusView';
-import { CertificateDetailsModal } from './CertificateDetailsModal';
-import type { KeystoreCertificate } from '../common/detailTypes';
-import { KeystoreEntriesTable } from './KeystoreEntriesTable';
+import { CertificateDetailsModal } from '../../../components/certificates/CertificateDetailsModal';
+import type { KeystoreCertificate } from '../../../components/certificates/certificateTypes';
+import { KeystoreEntriesTable } from '../../../components/certificates/KeystoreEntriesTable';
 import { KeystoreComparisonTable } from './KeystoreComparisonTable';
-import { formatKeystoreDate } from './keystoreDisplay';
+import { formatKeystoreDate } from '../../../components/certificates/keystoreDisplay';
 import { useKeystoreDetails } from './useKeystoreDetails';
 
 export function KeystoreDetailsPage() {

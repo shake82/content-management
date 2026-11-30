@@ -16,8 +16,8 @@ import {
 import { IconChevronDown, IconChevronRight, IconSearch, IconX } from '@tabler/icons-react';
 import { Fragment, useState } from 'react';
 import { CertificateDetailsModal } from './CertificateDetailsModal';
-import { CertificateTree } from '../common/CertificateTree';
-import type { KeystoreCertificate, KeystoreKeyEntry } from '../common/detailTypes';
+import { CertificateTree } from './CertificateTree';
+import type { KeystoreCertificate, KeystoreKeyEntry } from './certificateTypes';
 import { EntryValidity } from './EntryValidity';
 import { formatKeystoreDate } from './keystoreDisplay';
 import { matchesKeystoreEntrySearch } from './keystoreEntrySearch';
@@ -46,7 +46,7 @@ export function KeystoreEntriesTable({
   const filteredEntries = entries.filter((entry) => {
     const matchesSeverity = entryFilter === 'all'
       || (entryFilter === 'issues' && entry.issues.length > 0)
-      || (entryFilter === 'high' && entry.issues.some((issue) => issue.severity.toUpperCase() === 'HIGH'));
+      || (entryFilter === 'high' && entry.issues.some((issue) => issue.severity === 'HIGH'));
     return matchesSeverity && matchesKeystoreEntrySearch(entry, search);
   });
 

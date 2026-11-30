@@ -1,9 +1,8 @@
-import { ActionIcon, Badge, Code, Group, Table, Text, Tooltip } from '@mantine/core';
-import { IconChevronRight } from '@tabler/icons-react';
-import { Link } from 'react-router-dom';
+import { Badge, Code, Group, Table, Text } from '@mantine/core';
 import { keystoreDetailsRoute } from '../../../app/routes';
+import { IssueSummaryBadges } from '../../../components/certificates/IssueSummaryBadges';
+import { RowActionLink } from '../../../components/navigation/RowActionLink';
 import type { VaultCatalogItem } from './catalogTypes';
-import { IssueTooltipContent, issueSummaryTooltipItems } from '../common/IssueTooltipContent';
 
 interface VaultItemsTableProps {
   items: VaultCatalogItem[];
@@ -39,39 +38,13 @@ export function VaultItemsTable({ items }: VaultItemsTableProps) {
                 </Group>
               </Table.Td>
               <Table.Td>
-                <Group gap={5}>
-                  {Object.keys(item.secretSummary.issueSummaryBySeverity).length === 0 && (
-                    <Text size="sm" c="green.7">Clear</Text>
-                  )}
-                  {Object.entries(item.secretSummary.issueSummaryBySeverity).map(([severity, summary]) => (
-                    <Tooltip
-                      key={severity}
-                      multiline
-                      label={<IssueTooltipContent issues={issueSummaryTooltipItems(severity, summary.issueCountsByType)} />}
-                    >
-                      <Badge variant="dot" color={severity === 'HIGH' ? 'orange' : severity === 'CRITICAL' ? 'red' : severity === 'MEDIUM' ? 'yellow' : 'blue'} tabIndex={0}>
-                        {summary.count} {severity.toLocaleLowerCase()}
-                      </Badge>
-                    </Tooltip>
-                  ))}
-                </Group>
+                <IssueSummaryBadges summary={item.secretSummary.issueSummaryBySeverity} appearance="record" />
               </Table.Td>
               <Table.Td>
-                <Tooltip label={`View keystore #${item.catalogId}`}>
-                  <ActionIcon
-                    component={Link}
-                    to={keystoreDetailsRoute({
-                      engine: item.secretEngine,
-                      path: item.path,
-                      prop: item.property,
-                    })}
-                    variant="subtle"
-                    color="blue"
-                    aria-label={`View keystore #${item.catalogId}`}
-                  >
-                    <IconChevronRight size={18} />
-                  </ActionIcon>
-                </Tooltip>
+                <RowActionLink
+                  to={keystoreDetailsRoute({ engine: item.secretEngine, path: item.path, prop: item.property })}
+                  label={`View keystore #${item.catalogId}`}
+                />
               </Table.Td>
             </Table.Tr>
           ))}

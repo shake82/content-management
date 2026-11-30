@@ -1,5 +1,5 @@
-import { KeystoreEntriesTable } from '../../vault/keystore-detail/KeystoreEntriesTable';
-import type { KeystoreKeyEntry } from '../../vault/common/detailTypes';
+import { KeystoreEntriesTable } from '../../../components/certificates/KeystoreEntriesTable';
+import type { KeystoreKeyEntry } from '../../../components/certificates/certificateTypes';
 import type { StagingCertificateKeyPair } from '../common/stagingCertificateTypes';
 
 interface StagingCertificateKeyPairSectionProps {

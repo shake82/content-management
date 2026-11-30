@@ -2,8 +2,8 @@ import {
   getCertificateStatuses,
   parseKeystoreDate,
   type CertificateStatus,
-} from '../vault/common/certificateStatus';
-import type { KeystoreIssue } from '../vault/common/detailTypes';
+} from '../../components/certificates/certificateStatus';
+import type { KeystoreIssue } from '../../components/certificates/certificateTypes';
 import type { CertificateCatalogItem } from './certificateCatalogTypes';
 
 export interface CertificateCatalogValidity {
@@ -14,7 +14,7 @@ export interface CertificateCatalogValidity {
 
 function formatIssue(issue: KeystoreIssue) {
   const description = issue.type.replaceAll('_', ' ').toLocaleLowerCase();
-  return `${issue.severity.toUpperCase()}: ${description}`;
+  return `${issue.severity}: ${description}`;
 }
 
 export function getCertificateCatalogValidity(

@@ -1,10 +1,10 @@
 import { Badge, Box, Button, Group, Text } from '@mantine/core';
 import { IconCertificate } from '@tabler/icons-react';
 import { useMemo } from 'react';
-import { StatusView } from '../../../components/feedback/StatusView';
+import { StatusView } from '../feedback/StatusView';
 import { buildCertificateChain, getCertificateTitle, type CertificateChainNode } from './certificateChain';
 import { getCertificateStatuses, type CertificateStatus } from './certificateStatus';
-import type { KeystoreCertificate, KeystoreKeyEntry } from './detailTypes';
+import type { KeystoreCertificate, KeystoreKeyEntry } from './certificateTypes';
 
 const certificateStatusColor: Record<CertificateStatus, string> = {
   Expired: 'red',

@@ -1,9 +1,7 @@
-import type { KeystoreKeyEntry } from '../../vault/common/detailTypes';
+import type { KeystoreIssue, KeystoreKeyEntry } from '../../../components/certificates/certificateTypes';
+import type { IssueSeverity } from '../../../components/certificates/issueSummary';
 
-export interface StagingCertificateIssue {
-  severity: 'LOW' | 'MEDIUM' | 'HIGH' | string;
-  type: string;
-}
+export type StagingCertificateIssue = KeystoreIssue;
 
 export interface StagingCertificateStatus {
   hasMissingKeyPair: boolean;
@@ -32,7 +30,7 @@ export type StagingCertificateWorkflowIndicator =
 
 export interface StagingCertificateIndicatorModel {
   validity: {
-    severity: 'none' | 'LOW' | 'MEDIUM' | 'HIGH' | 'UNKNOWN';
+    severity: IssueSeverity | 'none';
     issues: StagingCertificateIssue[];
   };
   workflow: StagingCertificateWorkflowIndicator[];
@@ -46,7 +44,7 @@ export interface StagingCertificateRequestInfo {
 
 export interface StagingCertificateKeyPair {
   type: string;
-  issueSeveritySummary?: Record<string, Record<string, number>>;
+  issueSeveritySummary?: Partial<Record<IssueSeverity, Record<string, number>>>;
   keyEntries: KeystoreKeyEntry[];
 }
 

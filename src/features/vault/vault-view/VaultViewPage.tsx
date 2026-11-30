@@ -2,12 +2,12 @@ import { Box, Divider, Group, Stack, Text, Title } from '@mantine/core';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { routes, vaultPathRoute } from '../../../app/routes';
+import { CatalogSummary } from '../../../components/certificates/CatalogSummary';
 import { StatusView } from '../../../components/feedback/StatusView';
+import { CatalogFilter } from '../../../components/filters/CatalogFilter';
 import { buildVaultTree } from './buildVaultTree';
 import { VaultBreadcrumbs } from './VaultBreadcrumbs';
-import { VaultFilter } from './VaultFilter';
 import { VaultItemsTable } from './VaultItemsTable';
-import { VaultSummaryBadges } from './VaultSummaryBadges';
 import { VaultTable } from './VaultTable';
 import { useVaultCatalog } from './useVaultCatalog';
 import { getNodeByPath, getVisibleFolders } from './vaultSelectors';
@@ -51,12 +51,17 @@ export function VaultViewPage() {
           <Title order={1} size="h2">Vault View</Title>
           <Text c="dimmed" size="sm" mt={4}>Browse key stores and certificate health by secret path.</Text>
         </div>
-        <VaultFilter value={filter} onChange={setFilter} />
+        <CatalogFilter label="Filter folders and records" value={filter} onChange={setFilter} />
       </Group>
 
       <Stack gap="lg">
         <VaultBreadcrumbs path={path} />
-        <VaultSummaryBadges summary={node.aggregate} />
+        <CatalogSummary
+          label="Current folder summary"
+          totals={[{ count: node.aggregate.itemCount, label: 'stores' }]}
+          entryTypeCounts={node.aggregate.keyCountByType}
+          issueSummaryBySeverity={node.aggregate.issueSummaryBySeverity}
+        />
         {folders.length > 0 && (
           <section aria-labelledby="folder-heading">
             <Group justify="space-between" mb="xs">

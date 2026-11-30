@@ -54,7 +54,7 @@
       "type": "JKS",
       "keyCountByType": { "TRUSTED_CERTIFICATE": 4 },
       "issueSummaryBySeverity": {
-        "CRITICAL": { "count": 1, "issueCountsByType": { "REVOKED_CERTIFICATE": 1 } }
+        "HIGH": { "count": 1, "issueCountsByType": { "REVOKED_CERTIFICATE": 1 } }
       }
     }
   },

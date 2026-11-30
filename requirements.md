@@ -1,14 +1,16 @@
 ## Requirement
-Implement the Generate Keystore feature
+Create a new component called "Cluster View" the follows the following requirements
+### Navigation and Access
+1. Create a nav for it in the header right after the "Vault View"
 ### API
-1. Use the API "/api/stagingCerts/${path}/generateKeyStore" to generate a keystore
-
+1. Use the API "/api/secret/k8scatalog" to get data. Data format can be infered from the sample.json file. All data is returned on the first call and there are no paging requirements
+2. Create a hierarchical data structure from the api call that groups all items by namespace. Also create a issue summary at the namespace level just like the Vault View
 ### Render
-1. On click of a button, show a modal dialog.
-2. If in the original page response, under the first item in the keyEntries array, if the certificates array is a single item, then show a Parent Chain text box required field. If there are multiple certificates then do not allow uploading a Parent Chain
-3. On clicking generate, call the api to generate keystore. pass the parent chain string as body of the request.
-4. On success refresh the data on the page to show updated information.
-5. On error, show error on the modal and do not close it 
+Render similar to the "Vault View" functionality.
+1. Show the top level (namespace) in a tabular format initially. Also show the consolidated content and issue summary at the root folder level
+2. Let the user drill down to items within a specific namespace. Show details per row for each item at the current level
+3. Show breadcrumbs that show at which level of hierarchy you are. Let the user click on the breadcrumbs to move up to a higher level
+3. On clicking on the final detailed row, show the certificate details and issues again just like the Vault View
 
 ## Unit Tests
 1. Every UI component will have a unit test

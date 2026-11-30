@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderApp } from '../../../test/render';
-import { parsedSecretFixture } from '../../tools/localCertViewer/localCertViewerTestFixture';
+import { renderApp } from '../../test/render';
+import { parsedSecretFixture } from '../../features/tools/localCertViewer/localCertViewerTestFixture';
 import { KeystoreEntriesTable } from './KeystoreEntriesTable';
 
 it('filters entries, expands certificate chains, and opens certificate details', async () => {

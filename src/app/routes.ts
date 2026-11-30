@@ -3,6 +3,7 @@ import type { KeystoreLocation } from '../features/vault/common/keystoreLocation
 export const routes = {
   vault: '/vault',
   vaultKeystore: '/vault/keystore',
+  cluster: '/cluster',
   certificates: '/certificates',
   stagingCertificates: '/staging',
   stagingCertificateDetail: '/staging',
@@ -22,6 +23,16 @@ export function vaultPathRoute(path: string) {
     .map(encodeURIComponent)
     .join('/');
   return encodedPath ? `${routes.vault}/${encodedPath}` : routes.vault;
+}
+
+export function clusterNamespaceRoute(namespace: string) {
+  const query = new URLSearchParams({ namespace });
+  return `${routes.cluster}?${query}`;
+}
+
+export function clusterSecretRoute(namespace: string, secretId: number) {
+  const query = new URLSearchParams({ namespace, secretId: String(secretId) });
+  return `${routes.cluster}?${query}`;
 }
 
 export function encodeStagingCertificatePath(path: string) {

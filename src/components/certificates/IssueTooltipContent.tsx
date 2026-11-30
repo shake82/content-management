@@ -1,18 +1,9 @@
 import { Stack, Text } from '@mantine/core';
+import type { KeystoreIssue } from './certificateTypes';
+import { formatIssueType, type IssueSeverity } from './issueSummary';
 
-interface IssueTooltipItem {
-  severity: string;
-  type: string;
+interface IssueTooltipItem extends KeystoreIssue {
   count?: number;
-}
-
-function toPascalCase(value: string) {
-  return value
-    .toLocaleLowerCase()
-    .split('_')
-    .filter(Boolean)
-    .map((word) => word[0]!.toLocaleUpperCase() + word.slice(1))
-    .join('');
 }
 
 export function IssueTooltipContent({ issues }: { issues: IssueTooltipItem[] }) {
@@ -20,7 +11,7 @@ export function IssueTooltipContent({ issues }: { issues: IssueTooltipItem[] }) 
     <Stack gap={2}>
       {issues.map((issue, index) => (
         <Text size="xs" key={`${issue.severity}-${issue.type}-${index}`}>
-          {issue.severity.toUpperCase()}: {toPascalCase(issue.type)}
+          {issue.severity}: {formatIssueType(issue.type)}
           {issue.count && issue.count > 1 ? ` (${issue.count})` : ''}
         </Text>
       ))}
@@ -28,7 +19,7 @@ export function IssueTooltipContent({ issues }: { issues: IssueTooltipItem[] }) 
   );
 }
 
-export function issueSummaryTooltipItems(severity: string, issueCounts: Record<string, number>) {
+export function issueSummaryTooltipItems(severity: IssueSeverity, issueCounts: Record<string, number>) {
   return Object.entries(issueCounts)
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([type, count]) => ({ severity, type, count }));

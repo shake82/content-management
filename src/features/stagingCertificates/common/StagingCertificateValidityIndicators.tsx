@@ -6,11 +6,13 @@ import {
   IconRefresh,
   IconServerOff,
 } from '@tabler/icons-react';
+import { issueSeverityColors } from '../../../components/certificates/issueSummary';
 import {
   formatStagingCertificateIssue,
   getStagingCertificateIndicatorModel,
 } from './stagingCertificateStatus';
 import type {
+  StagingCertificateIndicatorModel,
   StagingCertificateStatusLoadState,
   StagingCertificateWorkflowIndicator,
 } from './stagingCertificateTypes';
@@ -33,17 +35,8 @@ function WorkflowIcon({ workflow }: { workflow: StagingCertificateWorkflowIndica
   return <IconClock size={15} />;
 }
 
-function severityColor(severity: string) {
-  if (severity === 'HIGH') return 'red';
-  if (severity === 'MEDIUM') return 'orange';
-  if (severity === 'LOW') return 'yellow';
-  if (severity === 'UNKNOWN') return 'gray';
-  return 'green';
-}
-
-function severityLabel(severity: string) {
+function severityLabel(severity: StagingCertificateIndicatorModel['validity']['severity']) {
   if (severity === 'none') return 'Valid';
-  if (severity === 'UNKNOWN') return 'Issue severity unknown';
   return `${severity[0]}${severity.slice(1).toLocaleLowerCase()} severity issues`;
 }
 
@@ -83,16 +76,17 @@ export function StagingCertificateValidityIndicators({
   }
 
   const model = getStagingCertificateIndicatorModel(state.data);
+  const { severity } = model.validity;
   const issueLabels = model.validity.issues.map(formatStagingCertificateIssue);
   const validityBadge = (
     <Badge
-      color={severityColor(model.validity.severity)}
-      variant={model.validity.severity === 'none' ? 'light' : 'dot'}
+      color={severity === 'none' ? 'green' : issueSeverityColors[severity]}
+      variant={severity === 'none' ? 'light' : 'dot'}
       tabIndex={issueLabels.length > 0 ? 0 : undefined}
-      aria-label={severityLabel(model.validity.severity)}
+      aria-label={severityLabel(severity)}
       className="staging-certificate-status-badge"
     >
-      {model.validity.severity === 'none' ? 'Valid' : model.validity.severity}
+      {severity === 'none' ? 'Valid' : severity}
     </Badge>
   );
 

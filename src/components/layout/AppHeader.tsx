@@ -1,4 +1,6 @@
 import { Box, Burger, Group, Text } from '@mantine/core';
+import type { IssueStatus } from '../../api/issueStatusApi';
+import { navigationBreakpoint } from '../../app/navigation';
 import { CurrentUser } from '../../features/user/CurrentUser';
 import { NavMenu } from '../navigation/NavMenu';
 import { ThemeToggle } from './ThemeToggle';
@@ -6,16 +8,17 @@ import { ThemeToggle } from './ThemeToggle';
 interface AppHeaderProps {
   mobileOpened: boolean;
   onMobileToggle: () => void;
+  issueStatus?: IssueStatus;
 }
 
-export function AppHeader({ mobileOpened, onMobileToggle }: AppHeaderProps) {
+export function AppHeader({ mobileOpened, onMobileToggle, issueStatus }: AppHeaderProps) {
   return (
     <Group h="100%" px={{ base: 'md', sm: 'lg' }} justify="space-between" wrap="nowrap">
       <Group gap="sm" wrap="nowrap">
         <Burger
           opened={mobileOpened}
           onClick={onMobileToggle}
-          hiddenFrom="md"
+          hiddenFrom={navigationBreakpoint}
           color="white"
           size="sm"
           aria-label="Toggle navigation"
@@ -26,7 +29,7 @@ export function AppHeader({ mobileOpened, onMobileToggle }: AppHeaderProps) {
           <Text size="xs" c="gray.5">Vault certificate inventory</Text>
         </Box>
       </Group>
-      <Box visibleFrom="md" className="header-nav"><NavMenu /></Box>
+      <Box visibleFrom={navigationBreakpoint} className="header-nav"><NavMenu issueStatus={issueStatus} /></Box>
       <Group gap="sm" wrap="nowrap">
         <ThemeToggle />
         <CurrentUser />

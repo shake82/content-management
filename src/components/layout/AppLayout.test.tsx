@@ -18,4 +18,5 @@ it('renders the application shell and nested route content', () => {
   expect(screen.getByText('Application header')).toBeInTheDocument();
   expect(screen.getByText('Vault content')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Vault View' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Cluster View' })).toHaveAttribute('href', '/cluster');
 });

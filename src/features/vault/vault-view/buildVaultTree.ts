@@ -1,5 +1,5 @@
+import { mergeIssueSummary } from '../../../components/certificates/issueSummary';
 import type {
-  IssueSeveritySummary,
   VaultAggregateSummary,
   VaultCatalogItem,
   VaultTreeNode,
@@ -18,26 +18,12 @@ function makeNode(name: string, fullPath: string): VaultTreeNode {
   return { name, fullPath, children: {}, items: [], aggregate: emptyAggregate() };
 }
 
-function addIssueSummary(
-  target: Record<string, IssueSeveritySummary>,
-  source: Record<string, IssueSeveritySummary>,
-) {
-  Object.entries(source).forEach(([severity, summary]) => {
-    const destination = target[severity] ?? { count: 0, issueCountsByType: {} };
-    destination.count += summary.count;
-    Object.entries(summary.issueCountsByType).forEach(([type, count]) => {
-      destination.issueCountsByType[type] = (destination.issueCountsByType[type] ?? 0) + count;
-    });
-    target[severity] = destination;
-  });
-}
-
 function addItemToAggregate(aggregate: VaultAggregateSummary, item: VaultCatalogItem) {
   aggregate.itemCount += 1;
   Object.entries(item.secretSummary.keyCountsByType).forEach(([type, count]) => {
     aggregate.keyCountByType[type] = (aggregate.keyCountByType[type] ?? 0) + count;
   });
-  addIssueSummary(aggregate.issueSummaryBySeverity, item.secretSummary.issueSummaryBySeverity);
+  mergeIssueSummary(aggregate.issueSummaryBySeverity, item.secretSummary.issueSummaryBySeverity);
   if (!aggregate.secretEngines.includes(item.secretEngine)) {
     aggregate.secretEngines.push(item.secretEngine);
     aggregate.secretEngines.sort();
