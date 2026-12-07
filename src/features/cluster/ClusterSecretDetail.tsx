@@ -47,7 +47,7 @@ export function ClusterSecretDetail({ secret }: { secret: ClusterSecret }) {
           {issues.length === 0 && <Text size="sm" c="dimmed">No issues reported</Text>}
           {issues.map(({ severity, type }, index) => (
             <Group key={`${severity}-${type}-${index}`} gap="xs">
-              <Badge variant="light" size="sm" color={issueSeverityColors[severity]}>{severity}</Badge>
+              <Badge variant="light" color={issueSeverityColors[severity]}>{severity}</Badge>
               <Text size="sm">{formatIssueType(type)}</Text>
             </Group>
           ))}

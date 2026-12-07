@@ -36,7 +36,7 @@ export function ClusterNamespacesTable({ namespaces }: { namespaces: readonly Cl
                 <Table.Td>
                   <KeyContentsBadges counts={summary.entryTypeCounts} />
                 </Table.Td>
-                <Table.Td><IssueSummaryBadges summary={summary.issueSummaryBySeverity} appearance="group" /></Table.Td>
+                <Table.Td><IssueSummaryBadges summary={summary.issueSummaryBySeverity} appearance="table" /></Table.Td>
                 <Table.Td><RowActionLink to={to} label={`Open ${name}`} /></Table.Td>
               </Table.Tr>
             );

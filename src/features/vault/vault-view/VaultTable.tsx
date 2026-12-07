@@ -41,7 +41,7 @@ export function VaultTable({ folders, onOpen }: VaultTableProps) {
                 <KeyContentsBadges counts={folder.aggregate.keyCountByType} />
               </Table.Td>
               <Table.Td>
-                <IssueSummaryBadges summary={folder.aggregate.issueSummaryBySeverity} appearance="group" />
+                <IssueSummaryBadges summary={folder.aggregate.issueSummaryBySeverity} appearance="table" />
               </Table.Td>
               <Table.Td>
                 <Tooltip label={`Open ${folder.name}`}>

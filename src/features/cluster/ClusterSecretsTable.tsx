@@ -32,7 +32,7 @@ export function ClusterSecretsTable({ rows }: { rows: readonly ClusterSecretRow[
                 <Table.Td><Badge variant="outline" color="gray">{secret.type}</Badge></Table.Td>
                 <Table.Td><Badge variant="outline" color="gray">{secret.entryType}</Badge></Table.Td>
                 <Table.Td>{formatKeystoreDate(secret.expirationDate)}</Table.Td>
-                <Table.Td><IssueSummaryBadges summary={issueSummaryBySeverity} appearance="record" /></Table.Td>
+                <Table.Td><IssueSummaryBadges summary={issueSummaryBySeverity} appearance="table" /></Table.Td>
                 <Table.Td><RowActionLink to={to} label={`View secret ${secret.name}`} /></Table.Td>
               </Table.Tr>
             );

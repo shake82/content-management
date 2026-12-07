@@ -35,7 +35,7 @@ export function VaultItemsTable({ items }: VaultItemsTableProps) {
                 <KeyContentsBadges counts={item.secretSummary.keyCountsByType} />
               </Table.Td>
               <Table.Td>
-                <IssueSummaryBadges summary={item.secretSummary.issueSummaryBySeverity} appearance="record" />
+                <IssueSummaryBadges summary={item.secretSummary.issueSummaryBySeverity} appearance="table" />
               </Table.Td>
               <Table.Td>
                 <RowActionLink

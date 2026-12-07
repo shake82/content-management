@@ -34,6 +34,8 @@ export function getKeystoreDetails(location: Partial<KeystoreLocation>): Promise
     return Promise.reject(new Error('A secret engine, path, and property are required.'));
   }
 
-  return getJson<KeystoreDetails>(`secret/vaultcatalog/123.json`, {
+  return getJson<KeystoreDetails>(`${VAULT_DETAIL_ENDPOINT}.json`, {
+    params: location,
   });
 }
+
