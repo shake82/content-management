@@ -1,8 +1,9 @@
-import { Anchor, Badge, Group, Table } from '@mantine/core';
+import { Anchor, Group, Table } from '@mantine/core';
 import { IconFolder } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import { clusterNamespaceRoute } from '../../app/routes';
 import { IssueSummaryBadges } from '../../components/certificates/IssueSummaryBadges';
+import { KeyContentsBadges } from '../../components/certificates/KeyContentsBadges';
 import { RowActionLink } from '../../components/navigation/RowActionLink';
 import type { ClusterNamespace } from './clusterCatalogTypes';
 
@@ -33,11 +34,7 @@ export function ClusterNamespacesTable({ namespaces }: { namespaces: readonly Cl
                 </Table.Td>
                 <Table.Td>{summary.secretCount}</Table.Td>
                 <Table.Td>
-                  <Group gap={6}>
-                    {Object.entries(summary.entryTypeCounts).map(([type, count]) => (
-                      <Badge key={type} variant="light" color="blue">{count} {type.toLowerCase().replaceAll('_', ' ')}</Badge>
-                    ))}
-                  </Group>
+                  <KeyContentsBadges counts={summary.entryTypeCounts} />
                 </Table.Td>
                 <Table.Td><IssueSummaryBadges summary={summary.issueSummaryBySeverity} appearance="group" /></Table.Td>
                 <Table.Td><RowActionLink to={to} label={`Open ${name}`} /></Table.Td>

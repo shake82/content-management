@@ -1,6 +1,7 @@
-import { Badge, Code, Group, Table, Text } from '@mantine/core';
+import { Badge, Code, Table, Text } from '@mantine/core';
 import { keystoreDetailsRoute } from '../../../app/routes';
 import { IssueSummaryBadges } from '../../../components/certificates/IssueSummaryBadges';
+import { KeyContentsBadges } from '../../../components/certificates/KeyContentsBadges';
 import { RowActionLink } from '../../../components/navigation/RowActionLink';
 import type { VaultCatalogItem } from './catalogTypes';
 
@@ -31,11 +32,7 @@ export function VaultItemsTable({ items }: VaultItemsTableProps) {
               <Table.Td><Badge variant="outline" color="gray">{item.type}</Badge></Table.Td>
               <Table.Td><Text size="sm">v{item.secretVersion}</Text></Table.Td>
               <Table.Td>
-                <Group gap={5}>
-                  {Object.entries(item.secretSummary.keyCountsByType).map(([type, count]) => (
-                    <Badge key={type} variant="light" color="blue">{count} {type.replaceAll('_', ' ').toLocaleLowerCase()}</Badge>
-                  ))}
-                </Group>
+                <KeyContentsBadges counts={item.secretSummary.keyCountsByType} />
               </Table.Td>
               <Table.Td>
                 <IssueSummaryBadges summary={item.secretSummary.issueSummaryBySeverity} appearance="record" />

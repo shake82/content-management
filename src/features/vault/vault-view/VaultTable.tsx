@@ -1,6 +1,7 @@
-import { ActionIcon, Badge, Group, Table, Text, Tooltip } from '@mantine/core';
+import { ActionIcon, Group, Table, Text, Tooltip } from '@mantine/core';
 import { IconChevronRight, IconFolder } from '@tabler/icons-react';
 import { IssueSummaryBadges } from '../../../components/certificates/IssueSummaryBadges';
+import { KeyContentsBadges } from '../../../components/certificates/KeyContentsBadges';
 import type { VaultTreeNode } from './catalogTypes';
 
 interface VaultTableProps {
@@ -37,13 +38,7 @@ export function VaultTable({ folders, onOpen }: VaultTableProps) {
               </Table.Td>
               <Table.Td><Text size="sm" fw={600}>{folder.aggregate.itemCount}</Text></Table.Td>
               <Table.Td>
-                <Group gap={5}>
-                  {Object.entries(folder.aggregate.keyCountByType).map(([type, count]) => (
-                    <Tooltip key={type} label={type.replaceAll('_', ' ').toLocaleLowerCase()}>
-                      <Badge variant="light" color="blue" size="sm">{count} {type === 'TRUSTED_CERTIFICATE' ? 'trusted' : type.replaceAll('_', ' ').toLocaleLowerCase()}</Badge>
-                    </Tooltip>
-                  ))}
-                </Group>
+                <KeyContentsBadges counts={folder.aggregate.keyCountByType} />
               </Table.Td>
               <Table.Td>
                 <IssueSummaryBadges summary={folder.aggregate.issueSummaryBySeverity} appearance="group" />
