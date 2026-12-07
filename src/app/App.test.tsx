@@ -41,7 +41,7 @@ it('reuses the loaded vault catalog when navigating between paths', async () => 
   await screen.findByRole('heading', { name: 'Vault View' });
   await userEvent.click(screen.getByRole('button', { name: 'Open engine-a' }));
 
-  expect(screen.getByRole('link', { name: 'engine-a' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('link', { name: 'payments' })).toHaveAttribute('aria-current', 'page');
   expect(getVaultCatalog).toHaveBeenCalledOnce();
 });
 

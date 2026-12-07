@@ -1,11 +1,12 @@
 import { Box, Divider, Group, Stack, Text, Title } from '@mantine/core';
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { routes, vaultPathRoute } from '../../../app/routes';
 import { CatalogSummary } from '../../../components/certificates/CatalogSummary';
 import { StatusView } from '../../../components/feedback/StatusView';
 import { CatalogFilter } from '../../../components/filters/CatalogFilter';
 import { buildVaultTree } from './buildVaultTree';
+import type { VaultTreeNode } from './catalogTypes';
 import { VaultBreadcrumbs } from './VaultBreadcrumbs';
 import { VaultItemsTable } from './VaultItemsTable';
 import { VaultTable } from './VaultTable';
@@ -18,29 +19,43 @@ export function VaultViewPage() {
   const { '*': routePath = '' } = useParams();
   const path = routePath.replace(/^\/+|\/+$/g, '');
   const [filter, setFilter] = useState('');
+  const [canAutoOpenRootFolder, setCanAutoOpenRootFolder] = useState(!path);
   const tree = useMemo(() => data ? buildVaultTree(data) : undefined, [data]);
-  const node = tree ? getNodeByPath(tree, path) : undefined;
-  const folders = node ? getVisibleFolders(node, filter) : [];
-  const filteredItems = (node?.items ?? []).filter((item) => {
+
+  useEffect(() => {
+    setFilter('');
+    if (path) setCanAutoOpenRootFolder(false);
+  }, [path]);
+
+  const openFolder = (folder: VaultTreeNode) => {
+    let destination = folder;
+    while (destination.items.length === 0) {
+      const children = Object.values(destination.children);
+      if (children.length !== 1) break;
+      destination = children[0];
+    }
+    navigateTo(vaultPathRoute(destination.fullPath));
+  };
+
+  if (status === 'idle' || status === 'loading') return <StatusView kind="loading" />;
+  if (status === 'error') return <StatusView kind="error" message={error?.message} onRetry={refetch} />;
+  if (!tree) return <StatusView kind="empty" message="The vault catalog is empty." />;
+
+  const node = getNodeByPath(tree, path);
+  if (!node) return <Navigate to={routes.vault} replace />;
+
+  if (canAutoOpenRootFolder && !path && node.items.length === 0) {
+    const children = Object.values(node.children);
+    if (children.length === 1) return <Navigate to={vaultPathRoute(children[0].fullPath)} replace />;
+  }
+
+  const folders = getVisibleFolders(node, filter);
+  const filteredItems = node.items.filter((item) => {
     const query = filter.trim().toLocaleLowerCase();
     if (!query) return true;
     return [item.catalogId, item.property, item.type, item.secretEngine]
       .join(' ').toLocaleLowerCase().includes(query);
   });
-
-  useEffect(() => {
-    if (tree && !node) navigateTo(routes.vault, { replace: true });
-  }, [tree, node, navigateTo]);
-
-  useEffect(() => {
-    setFilter('');
-  }, [path]);
-
-  const navigate = (nextPath: string) => navigateTo(vaultPathRoute(nextPath));
-
-  if (status === 'idle' || status === 'loading') return <StatusView kind="loading" />;
-  if (status === 'error') return <StatusView kind="error" message={error?.message} onRetry={refetch} />;
-  if (!tree || !node) return <StatusView kind="empty" message="The vault catalog is empty." />;
 
   const noMatches = folders.length === 0 && filteredItems.length === 0;
   return (
@@ -69,7 +84,7 @@ export function VaultViewPage() {
               <Text size="sm" c="dimmed">{folders.length} visible</Text>
             </Group>
             <Divider />
-            <VaultTable folders={folders} onOpen={navigate} />
+            <VaultTable folders={folders} onOpen={openFolder} />
           </section>
         )}
 

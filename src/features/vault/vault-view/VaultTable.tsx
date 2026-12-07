@@ -6,7 +6,7 @@ import type { VaultTreeNode } from './catalogTypes';
 
 interface VaultTableProps {
   folders: VaultTreeNode[];
-  onOpen: (path: string) => void;
+  onOpen: (folder: VaultTreeNode) => void;
 }
 
 export function VaultTable({ folders, onOpen }: VaultTableProps) {
@@ -29,7 +29,7 @@ export function VaultTable({ folders, onOpen }: VaultTableProps) {
                 <Group gap="sm" wrap="nowrap">
                   <IconFolder size={19} color="var(--mantine-color-blue-7)" fill="var(--mantine-color-blue-1)" />
                   <div>
-                    <Text component="button" className="folder-link" fw={600} onClick={() => onOpen(folder.fullPath)}>
+                    <Text component="button" className="folder-link" fw={600} onClick={() => onOpen(folder)}>
                       {folder.name}
                     </Text>
                     <Text size="xs" c="dimmed">{folder.fullPath}</Text>
@@ -45,7 +45,7 @@ export function VaultTable({ folders, onOpen }: VaultTableProps) {
               </Table.Td>
               <Table.Td>
                 <Tooltip label={`Open ${folder.name}`}>
-                  <ActionIcon variant="subtle" color="blue" aria-label={`Open ${folder.name}`} onClick={() => onOpen(folder.fullPath)}>
+                  <ActionIcon variant="subtle" color="blue" aria-label={`Open ${folder.name}`} onClick={() => onOpen(folder)}>
                     <IconChevronRight size={18} />
                   </ActionIcon>
                 </Tooltip>

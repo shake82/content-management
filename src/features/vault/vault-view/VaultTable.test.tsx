@@ -20,5 +20,5 @@ it('renders aggregate folder details and opens the selected folder', async () =>
   await userEvent.hover(screen.getByText('1 high'));
   expect(await screen.findByText('HIGH: Expired Certificate')).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Open engine-a' }));
-  expect(open).toHaveBeenCalledWith('engine-a');
+  expect(open).toHaveBeenCalledWith(tree.children['engine-a']);
 });
