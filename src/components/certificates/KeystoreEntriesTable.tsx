@@ -15,9 +15,8 @@ import {
 } from '@mantine/core';
 import { IconChevronDown, IconChevronRight, IconSearch, IconX } from '@tabler/icons-react';
 import { Fragment, useState } from 'react';
-import { CertificateDetailsModal } from './CertificateDetailsModal';
 import { CertificateTree } from './CertificateTree';
-import type { KeystoreCertificate, KeystoreKeyEntry } from './certificateTypes';
+import type { KeystoreKeyEntry } from './certificateTypes';
 import { EntryValidity } from './EntryValidity';
 import { formatKeystoreDate } from './keystoreDisplay';
 import { matchesKeystoreEntrySearch } from './keystoreEntrySearch';
@@ -42,7 +41,6 @@ export function KeystoreEntriesTable({
   const [entryFilter, setEntryFilter] = useState<EntryFilter>('all');
   const [search, setSearch] = useState('');
   const [expandedAliases, setExpandedAliases] = useState<Set<string>>(() => new Set());
-  const [selectedCertificate, setSelectedCertificate] = useState<KeystoreCertificate | null>(null);
   const filteredEntries = entries.filter((entry) => {
     const matchesSeverity = entryFilter === 'all'
       || (entryFilter === 'issues' && entry.issues.length > 0)
@@ -144,7 +142,7 @@ export function KeystoreEntriesTable({
                       <Collapse expanded={expanded} keepMounted={false}>
                         <Box py="sm">
                           <Text size="sm" fw={600} mb="xs">Certificate chain</Text>
-                          <CertificateTree entry={entry} onSelect={setSelectedCertificate} />
+                          <CertificateTree entry={entry} />
                         </Box>
                       </Collapse>
                     </Table.Td>
@@ -162,7 +160,6 @@ export function KeystoreEntriesTable({
           </Table.Tbody>
         </Table>
       </Table.ScrollContainer>
-      <CertificateDetailsModal certificate={selectedCertificate} onClose={() => setSelectedCertificate(null)} />
     </section>
   );
 }

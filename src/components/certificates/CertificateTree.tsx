@@ -1,7 +1,8 @@
 import { Badge, Box, Button, Group, Text } from '@mantine/core';
 import { IconCertificate } from '@tabler/icons-react';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { StatusView } from '../feedback/StatusView';
+import { CertificateDetailsModal } from './CertificateDetailsModal';
 import { buildCertificateChain, getCertificateTitle, type CertificateChainNode } from './certificateChain';
 import { getCertificateStatuses, type CertificateStatus } from './certificateStatus';
 import type { KeystoreCertificate, KeystoreKeyEntry } from './certificateTypes';
@@ -13,7 +14,7 @@ const certificateStatusColor: Record<CertificateStatus, string> = {
   Revoked: 'red',
 };
 
-function CertificateNode({ node, onSelect }: { node: CertificateChainNode; onSelect?: (certificate: KeystoreCertificate) => void }) {
+function CertificateNode({ node, onSelect }: { node: CertificateChainNode; onSelect: (certificate: KeystoreCertificate) => void }) {
   const title = getCertificateTitle(node.certificate);
   const statuses = getCertificateStatuses(node.certificate);
 
@@ -23,11 +24,9 @@ function CertificateNode({ node, onSelect }: { node: CertificateChainNode; onSel
         <IconCertificate size={18} color="var(--mantine-color-blue-7)" />
         <div className="certificate-tree-content">
           <Group gap="xs" wrap="wrap">
-            {onSelect ? (
-              <Button variant="subtle" size="compact-sm" px={4} onClick={() => onSelect(node.certificate)}>
-                {title}
-              </Button>
-            ) : <Text size="sm" fw={600}>{title}</Text>}
+            <Button variant="subtle" size="compact-sm" px={4} onClick={() => onSelect(node.certificate)}>
+              {title}
+            </Button>
             {statuses.map((status) => (
               <Badge key={status} size="xs" color={certificateStatusColor[status]} variant="light">
                 {status}
@@ -49,6 +48,7 @@ function CertificateNode({ node, onSelect }: { node: CertificateChainNode; onSel
 }
 
 export function CertificateTree({ entry, onSelect }: { entry: KeystoreKeyEntry; onSelect?: (certificate: KeystoreCertificate) => void }) {
+  const [selectedCertificate, setSelectedCertificate] = useState<KeystoreCertificate | null>(null);
   const certificates = entry.certificates ?? [];
   const roots = useMemo(() => buildCertificateChain(certificates), [certificates]);
 
@@ -57,10 +57,19 @@ export function CertificateTree({ entry, onSelect }: { entry: KeystoreKeyEntry; 
   }
 
   return (
-    <Box component="ul" className="certificate-tree certificate-tree-root">
-      {roots.map((node) => (
-        <CertificateNode key={`${node.certificate.subject}-${node.certificate.hexSerialNumber}`} node={node} onSelect={onSelect} />
-      ))}
-    </Box>
+    <>
+      <Box component="ul" className="certificate-tree certificate-tree-root">
+        {roots.map((node) => (
+          <CertificateNode
+            key={`${node.certificate.subject}-${node.certificate.hexSerialNumber}`}
+            node={node}
+            onSelect={onSelect ?? setSelectedCertificate}
+          />
+        ))}
+      </Box>
+      {!onSelect && (
+        <CertificateDetailsModal certificate={selectedCertificate} onClose={() => setSelectedCertificate(null)} />
+      )}
+    </>
   );
 }
