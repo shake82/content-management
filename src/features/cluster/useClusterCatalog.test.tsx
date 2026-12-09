@@ -8,7 +8,9 @@ vi.mock('../../api/clusterApi', () => ({ getClusterCatalog: vi.fn() }));
 
 it('makes one initial request in StrictMode and starts a new request on retry', async () => {
   const failure = new Error('Catalog unavailable');
-  vi.mocked(getClusterCatalog).mockRejectedValueOnce(failure).mockResolvedValueOnce(clusterCatalogFixture);
+  vi.mocked(getClusterCatalog)
+    .mockRejectedValueOnce(failure)
+    .mockResolvedValueOnce(clusterCatalogFixture);
 
   const { result } = renderHook(useClusterCatalog, { reactStrictMode: true });
 

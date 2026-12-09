@@ -22,17 +22,28 @@ it('renders defaults, manages ordered subjects, validates CN, and submits normal
   expect(screen.getByRole('alert')).toHaveTextContent('Add at least one Common Name');
   expect(onSubmit).not.toHaveBeenCalled();
 
-  await userEvent.type(screen.getByRole('textbox', { name: 'Subject value' }), 'service.example.gov');
+  await userEvent.type(
+    screen.getByRole('textbox', { name: 'Subject value' }),
+    'service.example.gov',
+  );
   await userEvent.click(screen.getByRole('button', { name: 'Add subject' }));
-  expect(subjects.textContent?.indexOf('CN=service.example.gov')).toBeLessThan(subjects.textContent?.indexOf('OU=Devices') ?? 0);
+  expect(subjects.textContent?.indexOf('CN=service.example.gov')).toBeLessThan(
+    subjects.textContent?.indexOf('OU=Devices') ?? 0,
+  );
 
-  await userEvent.type(screen.getByRole('textbox', { name: 'Alternate DNS subjects' }), 'api.example.gov\n\n www.example.gov ');
+  await userEvent.type(
+    screen.getByRole('textbox', { name: 'Alternate DNS subjects' }),
+    'api.example.gov\n\n www.example.gov ',
+  );
   await userEvent.click(screen.getByRole('button', { name: 'Generate request' }));
   expect(onSubmit).toHaveBeenCalledWith({
-    subject: 'CN=service.example.gov,OU=Devices,OU=USCIS,OU=Department of Homeland Security,O=U.S. Government,L=Washington,C=US',
+    subject:
+      'CN=service.example.gov,OU=Devices,OU=USCIS,OU=Department of Homeland Security,O=U.S. Government,L=Washington,C=US',
     alternateSubjects: ['api.example.gov', 'www.example.gov'],
   });
 
-  await userEvent.click(within(subjects).getByRole('button', { name: 'Remove CN=service.example.gov' }));
+  await userEvent.click(
+    within(subjects).getByRole('button', { name: 'Remove CN=service.example.gov' }),
+  );
   expect(subjects).not.toHaveTextContent('CN=service.example.gov');
 });

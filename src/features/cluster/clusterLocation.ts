@@ -13,7 +13,11 @@ export function readClusterLocation(params: URLSearchParams): ClusterLocation {
   if (rawSecretId === undefined) return { kind: 'namespace', namespace };
 
   const secretId = Number(rawSecretId);
-  if (extraSecretId !== undefined || !/^-?\d+$/.test(rawSecretId) || !Number.isSafeInteger(secretId)) {
+  if (
+    extraSecretId !== undefined ||
+    !/^-?\d+$/.test(rawSecretId) ||
+    !Number.isSafeInteger(secretId)
+  ) {
     return { kind: 'invalid', namespace };
   }
 

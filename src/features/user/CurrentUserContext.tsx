@@ -23,6 +23,7 @@ export function CurrentUserStateProvider({
 
 export function useCurrentUserContext() {
   const currentUser = useContext(CurrentUserContext);
-  if (!currentUser) throw new Error('Current user components must be rendered inside CurrentUserProvider.');
+  if (!currentUser)
+    throw new Error('Current user components must be rendered inside CurrentUserProvider.');
   return currentUser;
 }

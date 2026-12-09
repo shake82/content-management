@@ -17,16 +17,27 @@ it('submits the reusable certificate request fields and keeps validation behavio
   renderApp(<NewStagingCertificateModal opened onClose={close} />);
 
   await userEvent.click(screen.getByRole('button', { name: 'Generate request' }));
-  expect(screen.getByText('Add at least one Common Name (CN) before generating the request.')).toBeInTheDocument();
+  expect(
+    screen.getByText('Add at least one Common Name (CN) before generating the request.'),
+  ).toBeInTheDocument();
 
-  await userEvent.type(screen.getByRole('textbox', { name: 'Subject value' }), 'payments.example.gov');
+  await userEvent.type(
+    screen.getByRole('textbox', { name: 'Subject value' }),
+    'payments.example.gov',
+  );
   await userEvent.click(screen.getByRole('button', { name: 'Add subject' }));
-  await userEvent.type(screen.getByRole('textbox', { name: 'Alternate DNS subjects' }), 'api.example.gov');
+  await userEvent.type(
+    screen.getByRole('textbox', { name: 'Alternate DNS subjects' }),
+    'api.example.gov',
+  );
   await userEvent.click(screen.getByRole('button', { name: 'Generate request' }));
 
-  await waitFor(() => expect(createStagingCertificate).toHaveBeenCalledWith({
-    subject: 'CN=payments.example.gov,OU=Devices,OU=USCIS,OU=Department of Homeland Security,O=U.S. Government,C=US',
-    alternateSubjects: ['api.example.gov'],
-  }));
+  await waitFor(() =>
+    expect(createStagingCertificate).toHaveBeenCalledWith({
+      subject:
+        'CN=payments.example.gov,OU=Devices,OU=USCIS,OU=Department of Homeland Security,O=U.S. Government,C=US',
+      alternateSubjects: ['api.example.gov'],
+    }),
+  );
   await waitFor(() => expect(close).toHaveBeenCalledOnce());
 });

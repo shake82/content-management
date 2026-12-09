@@ -1,4 +1,7 @@
-import { formatIssueType, getHighestIssueSeverity } from '../../../components/certificates/issueSummary';
+import {
+  formatIssueType,
+  getHighestIssueSeverity,
+} from '../../../components/certificates/issueSummary';
 import type {
   StagingCertificateIndicatorModel,
   StagingCertificateIssue,
@@ -10,7 +13,9 @@ export function formatStagingCertificateIssue(issue: StagingCertificateIssue) {
   return `${issue.severity}: ${formatIssueType(issue.type)}`;
 }
 
-export function getWorkflowIndicators(status: StagingCertificateStatus): StagingCertificateWorkflowIndicator[] {
+export function getWorkflowIndicators(
+  status: StagingCertificateStatus,
+): StagingCertificateWorkflowIndicator[] {
   const workflow: StagingCertificateWorkflowIndicator[] = [];
   if (status.hasMissingKeyPair) workflow.push('missing-key-pair');
   if (status.hasMissingKeyStore) workflow.push('missing-keystore');

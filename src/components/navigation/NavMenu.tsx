@@ -24,7 +24,8 @@ export function NavMenu({ orientation = 'horizontal', onNavigate, issueStatus }:
   const menuId = useId();
   const vertical = orientation === 'vertical';
   const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
-  const isVisible = (item: NavigationItem) => !item.permission || (currentUser && canAccess(currentUser, item.permission));
+  const isVisible = (item: NavigationItem) =>
+    !item.permission || (currentUser && canAccess(currentUser, item.permission));
   const directLinks = directNavigationItems.filter(isVisible);
   const toolLinks = toolNavigationItems.filter(isVisible);
 
@@ -56,7 +57,11 @@ export function NavMenu({ orientation = 'horizontal', onNavigate, issueStatus }:
           aria-describedby={descriptionId}
         >
           {item.label}
-          {description && <span hidden id={descriptionId}>{description}</span>}
+          {description && (
+            <span hidden id={descriptionId}>
+              {description}
+            </span>
+          )}
         </Button>
       </Indicator>
     );

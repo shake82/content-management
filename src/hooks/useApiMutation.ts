@@ -31,20 +31,24 @@ export function useApiMutation<TPayload, TData>(
     requestRef.current = request;
   }, [request]);
 
-  const submit = useCallback(async (payload: TPayload) => {
-    const activeRequest = ++requestId.current;
-    setState({ status: 'loading' });
+  const submit = useCallback(
+    async (payload: TPayload) => {
+      const activeRequest = ++requestId.current;
+      setState({ status: 'loading' });
 
-    try {
-      const data = await requestRef.current(payload);
-      if (requestId.current === activeRequest) setState({ status: 'success', data });
-      return data;
-    } catch (reason: unknown) {
-      const error = getApiError(reason, errorMessage);
-      if (requestId.current === activeRequest) setState({ status: 'error', error });
-      throw error;
-    }
-  }, [errorMessage, ...dependencies]);
+      try {
+        const data = await requestRef.current(payload);
+        if (requestId.current === activeRequest) setState({ status: 'success', data });
+        return data;
+      } catch (reason: unknown) {
+        const error = getApiError(reason, errorMessage);
+        if (requestId.current === activeRequest) setState({ status: 'error', error });
+        throw error;
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- The caller supplies the values that change submit's identity.
+    [errorMessage, ...dependencies],
+  );
 
   const reset = useCallback(() => {
     requestId.current += 1;

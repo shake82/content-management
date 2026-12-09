@@ -12,13 +12,16 @@ export function useGenerateCertificateRequest() {
     GenerateCertificateRequestResponse
   >(requestCertificateRequest, [], { errorMessage: 'Unable to generate the certificate request.' });
 
-  const generateCertificateRequest = useCallback(async (request: GenerateCertificateRequestPayload) => {
-    try {
-      return await submit(request);
-    } catch {
-      return undefined;
-    }
-  }, [submit]);
+  const generateCertificateRequest = useCallback(
+    async (request: GenerateCertificateRequestPayload) => {
+      try {
+        return await submit(request);
+      } catch {
+        return undefined;
+      }
+    },
+    [submit],
+  );
 
   return { ...mutation, generateCertificateRequest };
 }

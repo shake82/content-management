@@ -25,11 +25,17 @@ export function AppHeader({ mobileOpened, onMobileToggle, issueStatus }: AppHead
         />
         <img className="app-brand-icon" src="/elis-vault-icon-readable.svg" alt="ELIS vault" />
         <Box>
-          <Text fw={700} c="white" lh={1.1}>PHO</Text>
-          <Text size="xs" c="gray.5">Vault certificate inventory</Text>
+          <Text fw={700} c="white" lh={1.1}>
+            PHO
+          </Text>
+          <Text size="xs" c="gray.5">
+            Vault certificate inventory
+          </Text>
         </Box>
       </Group>
-      <Box visibleFrom={navigationBreakpoint} className="header-nav"><NavMenu issueStatus={issueStatus} /></Box>
+      <Box visibleFrom={navigationBreakpoint} className="header-nav">
+        <NavMenu issueStatus={issueStatus} />
+      </Box>
       <Group gap="sm" wrap="nowrap">
         <ThemeToggle />
         <CurrentUser />

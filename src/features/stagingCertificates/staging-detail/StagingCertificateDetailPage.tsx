@@ -25,7 +25,11 @@ export function StagingCertificateDetailPage() {
   if (!certificateKey) {
     return (
       <Box mx="auto">
-        <Alert icon={<IconAlertTriangle size={18} />} color="red" title="Missing staging certificate key">
+        <Alert
+          icon={<IconAlertTriangle size={18} />}
+          color="red"
+          title="Missing staging certificate key"
+        >
           A staging certificate key is required to view details.
         </Alert>
       </Box>
@@ -54,7 +58,9 @@ export function StagingCertificateDetailPage() {
         <Group justify="space-between" align="flex-end" className="page-heading">
           <div>
             <Text className="page-eyebrow">Staging certificate</Text>
-            <Title id="staging-certificate-detail-heading" order={1} size="h2">{certificateKey}</Title>
+            <Title id="staging-certificate-detail-heading" order={1} size="h2">
+              {certificateKey}
+            </Title>
           </div>
           {!requestInfo && (
             <StagingCertificateDetailActions

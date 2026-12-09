@@ -10,9 +10,15 @@ interface ClusterBreadcrumbsProps {
 export function ClusterBreadcrumbs({ namespace, secretName }: ClusterBreadcrumbsProps) {
   return (
     <Breadcrumbs component="nav" separator="/" aria-label="Cluster path">
-      {namespace !== undefined && <Anchor component={Link} to={routes.cluster}>Cluster View</Anchor>}
+      {namespace !== undefined && (
+        <Anchor component={Link} to={routes.cluster}>
+          Cluster View
+        </Anchor>
+      )}
       {namespace !== undefined && secretName !== undefined && (
-        <Anchor component={Link} to={clusterNamespaceRoute(namespace)}>{namespace}</Anchor>
+        <Anchor component={Link} to={clusterNamespaceRoute(namespace)}>
+          {namespace}
+        </Anchor>
       )}
       <Text component="span" fw={600} aria-current="page">
         {secretName ?? namespace ?? 'Cluster View'}

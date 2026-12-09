@@ -10,10 +10,12 @@ it('reports explicit and derived certificate validity and formats catalog dates'
       ...item,
       certChainDetails: {
         issues: [],
-        certificates: [{
-          ...item.certChainDetails.certificates[0]!,
-          endDate: '2020-01-01T00:00:000Z',
-        }],
+        certificates: [
+          {
+            ...item.certChainDetails.certificates[0]!,
+            endDate: '2020-01-01T00:00:000Z',
+          },
+        ],
       },
     },
     new Date('2026-01-01T00:00:00Z'),

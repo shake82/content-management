@@ -1,4 +1,7 @@
-import type { KeystoreCertificate, KeystoreIssue } from '../../components/certificates/certificateTypes';
+import type {
+  KeystoreCertificate,
+  KeystoreIssue,
+} from '../../components/certificates/certificateTypes';
 import type { IssueSummaryBySeverity } from '../../components/certificates/issueSummary';
 
 export interface ClusterSecret {
@@ -14,7 +17,10 @@ export interface ClusterSecret {
   };
 }
 
-export interface ClusterCatalogItem extends Omit<ClusterSecret, 'expirationDate' | 'certChainDetails'> {
+export interface ClusterCatalogItem extends Omit<
+  ClusterSecret,
+  'expirationDate' | 'certChainDetails'
+> {
   expirationDate?: string | null;
   certChainDetails?: {
     certificates?: KeystoreCertificate[] | null;

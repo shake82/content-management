@@ -14,11 +14,20 @@ import {
   Title,
   Tooltip,
 } from '@mantine/core';
-import { IconArrowLeft, IconChevronDown, IconChevronRight, IconSearch, IconX } from '@tabler/icons-react';
+import {
+  IconArrowLeft,
+  IconChevronDown,
+  IconChevronRight,
+  IconSearch,
+  IconX,
+} from '@tabler/icons-react';
 import { Fragment, useState } from 'react';
 import { StatusView } from '../../../components/feedback/StatusView';
 import { CertificateTree } from '../../../components/certificates/CertificateTree';
-import type { KeystoreCertificate, KeystoreKeyEntry } from '../../../components/certificates/certificateTypes';
+import type {
+  KeystoreCertificate,
+  KeystoreKeyEntry,
+} from '../../../components/certificates/certificateTypes';
 import { EntryValidity } from '../../../components/certificates/EntryValidity';
 import { matchesKeystoreEntrySearch } from '../../../components/certificates/keystoreEntrySearch';
 import { useKeystoreComparison } from './useKeystoreComparison';
@@ -50,10 +59,16 @@ function ComparisonTree({
 }) {
   return (
     <Box className="comparison-tree-panel">
-      <Text size="sm" fw={600} mb="xs">{label}</Text>
-      {entry
-        ? <CertificateTree entry={entry} onSelect={onSelectCertificate} />
-        : <Text size="sm" c="dimmed" py="md">Entry does not exist in this version.</Text>}
+      <Text size="sm" fw={600} mb="xs">
+        {label}
+      </Text>
+      {entry ? (
+        <CertificateTree entry={entry} onSelect={onSelectCertificate} />
+      ) : (
+        <Text size="sm" c="dimmed" py="md">
+          Entry does not exist in this version.
+        </Text>
+      )}
     </Box>
   );
 }
@@ -79,10 +94,11 @@ export function KeystoreComparisonTable({
   const query = search.trim().toLocaleLowerCase();
   const filteredEntries = comparisonEntries.filter((entry) => {
     const matchesFilter = comparisonFilter === 'all' || isMismatch(entry.comparisonResult);
-    const matchesSearch = !query
-      || entry.alias.toLocaleLowerCase().includes(query)
-      || matchesKeystoreEntrySearch(entry.sourceKeyEntry, query)
-      || matchesKeystoreEntrySearch(entry.targetKeyEntry, query);
+    const matchesSearch =
+      !query ||
+      entry.alias.toLocaleLowerCase().includes(query) ||
+      matchesKeystoreEntrySearch(entry.sourceKeyEntry, query) ||
+      matchesKeystoreEntrySearch(entry.targetKeyEntry, query);
     return matchesFilter && matchesSearch;
   });
 
@@ -97,26 +113,43 @@ export function KeystoreComparisonTable({
 
   return (
     <section aria-labelledby="keystore-comparison-heading">
-      <Button variant="subtle" px={0} mb="xs" leftSection={<IconArrowLeft size={17} />} onClick={onBack}>
+      <Button
+        variant="subtle"
+        px={0}
+        mb="xs"
+        leftSection={<IconArrowLeft size={17} />}
+        onClick={onBack}
+      >
         Back to keystore details
       </Button>
       <Group justify="space-between" align="flex-end" mb="xs">
         <div>
-          <Title id="keystore-comparison-heading" order={2} size="h4">Version comparison</Title>
-          <Text size="sm" c="dimmed">Current version {currentVersion} compared with version {selectedVersion}</Text>
+          <Title id="keystore-comparison-heading" order={2} size="h4">
+            Version comparison
+          </Title>
+          <Text size="sm" c="dimmed">
+            Current version {currentVersion} compared with version {selectedVersion}
+          </Text>
         </div>
         <Stack gap={4} align="flex-end">
           <TextInput
             aria-label="Search key entries"
             placeholder="Search name, serial, or subject"
             leftSection={<IconSearch size={17} />}
-            rightSection={search ? (
-              <Tooltip label="Clear search">
-                <ActionIcon variant="subtle" color="gray" aria-label="Clear search" onClick={() => setSearch('')}>
-                  <IconX size={16} />
-                </ActionIcon>
-              </Tooltip>
-            ) : undefined}
+            rightSection={
+              search ? (
+                <Tooltip label="Clear search">
+                  <ActionIcon
+                    variant="subtle"
+                    color="gray"
+                    aria-label="Clear search"
+                    onClick={() => setSearch('')}
+                  >
+                    <IconX size={16} />
+                  </ActionIcon>
+                </Tooltip>
+              ) : undefined
+            }
             value={search}
             onChange={(event) => setSearch(event.currentTarget.value)}
             className="keystore-entry-search"
@@ -130,7 +163,9 @@ export function KeystoreComparisonTable({
               { label: 'Mismatches', value: 'mismatches' },
             ]}
           />
-          <Text size="sm" c="dimmed">{filteredEntries.length} of {comparisonEntries.length} entries</Text>
+          <Text size="sm" c="dimmed">
+            {filteredEntries.length} of {comparisonEntries.length} entries
+          </Text>
         </Stack>
       </Group>
       <Divider />
@@ -157,29 +192,60 @@ export function KeystoreComparisonTable({
             <Table.Tbody>
               {filteredEntries.map((comparisonEntry) => {
                 const expanded = expandedAliases.has(comparisonEntry.alias);
-                const displayEntry = comparisonEntry.sourceKeyEntry ?? comparisonEntry.targetKeyEntry;
+                const displayEntry =
+                  comparisonEntry.sourceKeyEntry ?? comparisonEntry.targetKeyEntry;
 
                 return (
                   <Fragment key={comparisonEntry.alias}>
                     <Table.Tr>
                       <Table.Td>
-                        <Tooltip label={expanded ? `Collapse ${comparisonEntry.alias}` : `Expand ${comparisonEntry.alias}`}>
+                        <Tooltip
+                          label={
+                            expanded
+                              ? `Collapse ${comparisonEntry.alias}`
+                              : `Expand ${comparisonEntry.alias}`
+                          }
+                        >
                           <ActionIcon
                             variant="subtle"
                             color="blue"
-                            aria-label={expanded ? `Collapse ${comparisonEntry.alias}` : `Expand ${comparisonEntry.alias}`}
+                            aria-label={
+                              expanded
+                                ? `Collapse ${comparisonEntry.alias}`
+                                : `Expand ${comparisonEntry.alias}`
+                            }
                             aria-expanded={expanded}
                             onClick={() => toggleExpanded(comparisonEntry.alias)}
                           >
-                            {expanded ? <IconChevronDown size={18} /> : <IconChevronRight size={18} />}
+                            {expanded ? (
+                              <IconChevronDown size={18} />
+                            ) : (
+                              <IconChevronRight size={18} />
+                            )}
                           </ActionIcon>
                         </Tooltip>
                       </Table.Td>
-                      <Table.Td><Badge variant="outline" color="gray">{displayEntry?.entryType ?? 'N/A'}</Badge></Table.Td>
-                      <Table.Td><Text size="sm" fw={600}>{comparisonEntry.alias}</Text></Table.Td>
-                      <Table.Td><Badge variant="light" color="blue">{displayComparisonResult(comparisonEntry.comparisonResult)}</Badge></Table.Td>
-                      <Table.Td><EntryValidity entry={comparisonEntry.sourceKeyEntry} /></Table.Td>
-                      <Table.Td><EntryValidity entry={comparisonEntry.targetKeyEntry} /></Table.Td>
+                      <Table.Td>
+                        <Badge variant="outline" color="gray">
+                          {displayEntry?.entryType ?? 'N/A'}
+                        </Badge>
+                      </Table.Td>
+                      <Table.Td>
+                        <Text size="sm" fw={600}>
+                          {comparisonEntry.alias}
+                        </Text>
+                      </Table.Td>
+                      <Table.Td>
+                        <Badge variant="light" color="blue">
+                          {displayComparisonResult(comparisonEntry.comparisonResult)}
+                        </Badge>
+                      </Table.Td>
+                      <Table.Td>
+                        <EntryValidity entry={comparisonEntry.sourceKeyEntry} />
+                      </Table.Td>
+                      <Table.Td>
+                        <EntryValidity entry={comparisonEntry.targetKeyEntry} />
+                      </Table.Td>
                     </Table.Tr>
                     <Table.Tr>
                       <Table.Td colSpan={6} className="keystore-chain-cell">
@@ -205,7 +271,9 @@ export function KeystoreComparisonTable({
               {filteredEntries.length === 0 && (
                 <Table.Tr>
                   <Table.Td colSpan={6}>
-                    <Text ta="center" c="dimmed" py="lg">No comparison results match this filter.</Text>
+                    <Text ta="center" c="dimmed" py="lg">
+                      No comparison results match this filter.
+                    </Text>
                   </Table.Td>
                 </Table.Tr>
               )}

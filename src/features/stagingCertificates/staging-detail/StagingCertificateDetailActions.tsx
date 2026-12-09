@@ -14,7 +14,9 @@ export function StagingCertificateDetailActions({
 }: StagingCertificateDetailActionsProps) {
   return (
     <Group justify="flex-end" gap="xs">
-      <Button leftSection={<IconPlus size={16} />} onClick={onNewRequest}>New</Button>
+      <Button leftSection={<IconPlus size={16} />} onClick={onNewRequest}>
+        New
+      </Button>
       {hasMissingKeyStore && (
         <Button variant="light" leftSection={<IconKey size={16} />} onClick={onGenerateKeystore}>
           Generate Keystore

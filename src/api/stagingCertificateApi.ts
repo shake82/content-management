@@ -25,7 +25,9 @@ function normalizeStatus(status: PartialStatusResponse): StagingCertificateStatu
 
 function stagingCertificateResource(path: string) {
   const encodedPath = encodeStagingCertificatePath(path);
-  return encodedPath ? `${STAGING_CERTIFICATE_ENDPOINT}/${encodedPath}` : STAGING_CERTIFICATE_ENDPOINT;
+  return encodedPath
+    ? `${STAGING_CERTIFICATE_ENDPOINT}/${encodedPath}`
+    : STAGING_CERTIFICATE_ENDPOINT;
 }
 
 export async function getStagingCertificateKeys() {
@@ -61,10 +63,7 @@ export function completeCertificateRequest(
   );
 }
 
-export function generateKeyStore(
-  path: string,
-  payload: GenerateKeyStorePayload,
-) {
+export function generateKeyStore(path: string, payload: GenerateKeyStorePayload) {
   return postJson<StagingCertificateDetail, GenerateKeyStorePayload>(
     `${stagingCertificateResource(path)}/generateKeyStore`,
     payload,

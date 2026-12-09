@@ -13,22 +13,28 @@ const certificate: KeystoreCertificate = {
 };
 
 it('identifies expired and revoked certificates', () => {
-  expect(getCertificateStatuses(
-    { ...certificate, endDate: '2026-05-31T00:00:000Z', revocationDate: '2026-05-01T00:00:000Z' },
-    new Date('2026-06-01T00:00:00Z'),
-  )).toEqual(['Expired', 'Revoked']);
+  expect(
+    getCertificateStatuses(
+      { ...certificate, endDate: '2026-05-31T00:00:000Z', revocationDate: '2026-05-01T00:00:000Z' },
+      new Date('2026-06-01T00:00:00Z'),
+    ),
+  ).toEqual(['Expired', 'Revoked']);
 });
 
 it('identifies certificates expiring within 30 days', () => {
-  expect(getCertificateStatuses(
-    { ...certificate, endDate: '2026-06-30T00:00:000Z' },
-    new Date('2026-06-01T00:00:00Z'),
-  )).toEqual(['Expiring']);
+  expect(
+    getCertificateStatuses(
+      { ...certificate, endDate: '2026-06-30T00:00:000Z' },
+      new Date('2026-06-01T00:00:00Z'),
+    ),
+  ).toEqual(['Expiring']);
 });
 
 it('identifies certificates that have not started', () => {
-  expect(getCertificateStatuses(
-    { ...certificate, startDate: '2026-07-01T00:00:000Z' },
-    new Date('2026-06-01T00:00:00Z'),
-  )).toEqual(['Not Started']);
+  expect(
+    getCertificateStatuses(
+      { ...certificate, startDate: '2026-07-01T00:00:000Z' },
+      new Date('2026-06-01T00:00:00Z'),
+    ),
+  ).toEqual(['Not Started']);
 });

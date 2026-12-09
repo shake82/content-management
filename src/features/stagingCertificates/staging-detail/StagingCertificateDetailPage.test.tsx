@@ -44,24 +44,35 @@ it('loads a path-based staging certificate, completes a pending request, and han
     },
     keyPair: {
       type: 'PEM',
-      keyEntries: [{
-        alias: 'Primary',
-        entryType: 'KEY_PAIR',
-        expirationDate: '2026-06-24T00:00:00.000Z',
-        lastModifiedDate: '2026-06-24T00:00:00.000Z',
-        certificates: [],
-        issues: [],
-      }],
+      keyEntries: [
+        {
+          alias: 'Primary',
+          entryType: 'KEY_PAIR',
+          expirationDate: '2026-06-24T00:00:00.000Z',
+          lastModifiedDate: '2026-06-24T00:00:00.000Z',
+          certificates: [],
+          issues: [],
+        },
+      ],
     },
   });
-  vi.mocked(completeCertificateRequest).mockResolvedValue({ hasMissingKeyStore: false, certificateRequestInfo: null });
+  vi.mocked(completeCertificateRequest).mockResolvedValue({
+    hasMissingKeyStore: false,
+    certificateRequestInfo: null,
+  });
 
   renderDetail('/staging/apps/prod/payments');
 
   expect(await screen.findByRole('heading', { name: 'apps/prod/payments' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Staging Certificates' })).toHaveAttribute('href', '/staging');
+  expect(screen.getByRole('link', { name: 'Staging Certificates' })).toHaveAttribute(
+    'href',
+    '/staging',
+  );
   expect(screen.getByText(/There is a current pending certificate request/)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'View In Vault' })).toHaveAttribute('href', 'https://vault.example.com/ui/apps/prod/payments');
+  expect(screen.getByRole('link', { name: 'View In Vault' })).toHaveAttribute(
+    'href',
+    'https://vault.example.com/ui/apps/prod/payments',
+  );
   expect(screen.getByRole('columnheader', { name: 'Type' })).toBeInTheDocument();
   expect(screen.getByText('Primary')).toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: 'Key Pair' })).not.toBeInTheDocument();
@@ -75,19 +86,29 @@ it('loads a path-based staging certificate, completes a pending request, and han
   await userEvent.click(uploadSubmit);
   expect(await within(uploadDialog).findByText('New Certificate is required.')).toBeInTheDocument();
 
-  await userEvent.type(within(uploadDialog).getByRole('textbox', { name: 'New Certificate' }), '-----BEGIN CERTIFICATE-----');
-  await userEvent.type(within(uploadDialog).getByRole('textbox', { name: 'Parent Chain' }), '-----BEGIN CERTIFICATE-----parent');
+  await userEvent.type(
+    within(uploadDialog).getByRole('textbox', { name: 'New Certificate' }),
+    '-----BEGIN CERTIFICATE-----',
+  );
+  await userEvent.type(
+    within(uploadDialog).getByRole('textbox', { name: 'Parent Chain' }),
+    '-----BEGIN CERTIFICATE-----parent',
+  );
   await userEvent.click(uploadSubmit);
 
-  await waitFor(() => expect(completeCertificateRequest).toHaveBeenCalledWith('apps/prod/payments', {
-    cert: '-----BEGIN CERTIFICATE-----',
-    parentChain: '-----BEGIN CERTIFICATE-----parent',
-  }));
+  await waitFor(() =>
+    expect(completeCertificateRequest).toHaveBeenCalledWith('apps/prod/payments', {
+      cert: '-----BEGIN CERTIFICATE-----',
+      parentChain: '-----BEGIN CERTIFICATE-----parent',
+    }),
+  );
   await waitFor(() => expect(getStagingCertificateDetail).toHaveBeenCalledTimes(2));
 
   cleanup();
   renderDetail('/staging');
-  expect(screen.getByText('A staging certificate key is required to view details.')).toBeInTheDocument();
+  expect(
+    screen.getByText('A staging certificate key is required to view details.'),
+  ).toBeInTheDocument();
 });
 
 it('shows new request and generate keystore actions when no request is pending', async () => {
@@ -96,26 +117,33 @@ it('shows new request and generate keystore actions when no request is pending',
     certificateRequestInfo: null,
     keyPair: {
       type: 'PEM',
-      keyEntries: [{
-        alias: 'Primary',
-        entryType: 'KEY_PAIR',
-        expirationDate: null,
-        lastModifiedDate: null,
-        certificates: [{
-          startDate: null,
-          endDate: null,
-          revocationDate: null,
-          version: 1,
-          subject: 'CN=payments',
-          issuer: 'CN=issuer',
-          hexSerialNumber: '01',
-        }],
-        issues: [],
-      }],
+      keyEntries: [
+        {
+          alias: 'Primary',
+          entryType: 'KEY_PAIR',
+          expirationDate: null,
+          lastModifiedDate: null,
+          certificates: [
+            {
+              startDate: null,
+              endDate: null,
+              revocationDate: null,
+              version: 1,
+              subject: 'CN=payments',
+              issuer: 'CN=issuer',
+              hexSerialNumber: '01',
+            },
+          ],
+          issues: [],
+        },
+      ],
     },
   });
   vi.mocked(createStagingCertificate).mockResolvedValue({ path: 'apps/prod/payments', version: 1 });
-  vi.mocked(generateKeyStore).mockResolvedValue({ hasMissingKeyStore: false, certificateRequestInfo: null });
+  vi.mocked(generateKeyStore).mockResolvedValue({
+    hasMissingKeyStore: false,
+    certificateRequestInfo: null,
+  });
 
   renderDetail('/staging/apps/prod/payments');
 
@@ -126,20 +154,33 @@ it('shows new request and generate keystore actions when no request is pending',
   await userEvent.click(generateSubmit);
   expect(await within(generateDialog).findByText('Parent Chain is required.')).toBeInTheDocument();
 
-  await userEvent.type(within(generateDialog).getByRole('textbox', { name: 'Parent Chain' }), '-----BEGIN CERTIFICATE-----parent');
+  await userEvent.type(
+    within(generateDialog).getByRole('textbox', { name: 'Parent Chain' }),
+    '-----BEGIN CERTIFICATE-----parent',
+  );
   await userEvent.click(generateSubmit);
 
-  await waitFor(() => expect(generateKeyStore).toHaveBeenCalledWith('apps/prod/payments', '-----BEGIN CERTIFICATE-----parent'));
+  await waitFor(() =>
+    expect(generateKeyStore).toHaveBeenCalledWith(
+      'apps/prod/payments',
+      '-----BEGIN CERTIFICATE-----parent',
+    ),
+  );
   await waitFor(() => expect(getStagingCertificateDetail).toHaveBeenCalledTimes(2));
 
   await userEvent.click(screen.getByRole('button', { name: 'New' }));
-  expect(await screen.findByLabelText('Certificate subjects')).toHaveTextContent('CN=apps/prod/payments');
+  expect(await screen.findByLabelText('Certificate subjects')).toHaveTextContent(
+    'CN=apps/prod/payments',
+  );
   await userEvent.click(screen.getByRole('button', { name: 'Generate request' }));
 
-  await waitFor(() => expect(createStagingCertificate).toHaveBeenCalledWith({
-    subject: 'CN=apps/prod/payments,OU=Devices,OU=USCIS,OU=Department of Homeland Security,O=U.S. Government,C=US',
-    alternateSubjects: [],
-  }));
+  await waitFor(() =>
+    expect(createStagingCertificate).toHaveBeenCalledWith({
+      subject:
+        'CN=apps/prod/payments,OU=Devices,OU=USCIS,OU=Department of Homeland Security,O=U.S. Government,C=US',
+      alternateSubjects: [],
+    }),
+  );
   await waitFor(() => expect(getStagingCertificateDetail).toHaveBeenCalledTimes(3));
 });
 
@@ -149,20 +190,41 @@ it('generates a keystore without parent chain upload when the first key entry ha
     certificateRequestInfo: null,
     keyPair: {
       type: 'PEM',
-      keyEntries: [{
-        alias: 'Primary',
-        entryType: 'KEY_PAIR',
-        expirationDate: null,
-        lastModifiedDate: null,
-        certificates: [
-          { startDate: null, endDate: null, revocationDate: null, version: 1, subject: 'CN=payments', issuer: 'CN=issuer', hexSerialNumber: '01' },
-          { startDate: null, endDate: null, revocationDate: null, version: 1, subject: 'CN=issuer', issuer: 'CN=root', hexSerialNumber: '02' },
-        ],
-        issues: [],
-      }],
+      keyEntries: [
+        {
+          alias: 'Primary',
+          entryType: 'KEY_PAIR',
+          expirationDate: null,
+          lastModifiedDate: null,
+          certificates: [
+            {
+              startDate: null,
+              endDate: null,
+              revocationDate: null,
+              version: 1,
+              subject: 'CN=payments',
+              issuer: 'CN=issuer',
+              hexSerialNumber: '01',
+            },
+            {
+              startDate: null,
+              endDate: null,
+              revocationDate: null,
+              version: 1,
+              subject: 'CN=issuer',
+              issuer: 'CN=root',
+              hexSerialNumber: '02',
+            },
+          ],
+          issues: [],
+        },
+      ],
     },
   });
-  vi.mocked(generateKeyStore).mockResolvedValue({ hasMissingKeyStore: false, certificateRequestInfo: null });
+  vi.mocked(generateKeyStore).mockResolvedValue({
+    hasMissingKeyStore: false,
+    certificateRequestInfo: null,
+  });
 
   renderDetail('/staging/apps/prod/payments');
 
@@ -170,8 +232,14 @@ it('generates a keystore without parent chain upload when the first key entry ha
   await userEvent.click(screen.getByRole('button', { name: 'Generate Keystore' }));
   const generateDialog = await screen.findByRole('dialog', { name: 'Generate keystore' });
   const generateSubmit = within(generateDialog).getByRole('button', { name: 'Generate' });
-  expect(within(generateDialog).queryByRole('textbox', { name: 'Parent Chain' })).not.toBeInTheDocument();
-  expect(within(generateDialog).getByText('Both public and private keys are already present. Click to Generate.')).toBeInTheDocument();
+  expect(
+    within(generateDialog).queryByRole('textbox', { name: 'Parent Chain' }),
+  ).not.toBeInTheDocument();
+  expect(
+    within(generateDialog).getByText(
+      'Both public and private keys are already present. Click to Generate.',
+    ),
+  ).toBeInTheDocument();
   await userEvent.click(generateSubmit);
 
   await waitFor(() => expect(generateKeyStore).toHaveBeenCalledWith('apps/prod/payments', ''));

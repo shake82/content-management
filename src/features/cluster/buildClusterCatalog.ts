@@ -21,7 +21,7 @@ function countSecret(summary: ClusterSummaryData, entryType: string) {
 }
 
 function countIssue(summary: IssueSummaryBySeverity, { severity, type }: KeystoreIssue) {
-  const counts = summary[severity] ??= { count: 0, issueCountsByType: Object.create(null) };
+  const counts = (summary[severity] ??= { count: 0, issueCountsByType: Object.create(null) });
   counts.count += 1;
   counts.issueCountsByType[type] = (counts.issueCountsByType[type] ?? 0) + 1;
 }
@@ -49,10 +49,13 @@ export function buildClusterCatalog(secrets: readonly ClusterSecret[]): ClusterC
     namespace.secrets.push({ secret, issueSummaryBySeverity });
   }
 
-  const namespaces = [...byNamespace.values()].sort((left, right) => left.name.localeCompare(right.name));
+  const namespaces = [...byNamespace.values()].sort((left, right) =>
+    left.name.localeCompare(right.name),
+  );
   for (const namespace of namespaces) {
-    namespace.secrets.sort((left, right) =>
-      left.secret.name.localeCompare(right.secret.name) || left.secret.id - right.secret.id,
+    namespace.secrets.sort(
+      (left, right) =>
+        left.secret.name.localeCompare(right.secret.name) || left.secret.id - right.secret.id,
     );
   }
 

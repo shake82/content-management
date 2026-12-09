@@ -13,7 +13,9 @@ export function StatusView({ kind, message, onRetry }: StatusViewProps) {
       <Center className="status-view" role="status">
         <Stack align="center" gap="sm">
           <Loader size="sm" />
-          <Text c="dimmed" size="sm">{message ?? 'Loading vault catalog...'}</Text>
+          <Text c="dimmed" size="sm">
+            {message ?? 'Loading vault catalog...'}
+          </Text>
         </Stack>
       </Center>
     );
@@ -24,7 +26,13 @@ export function StatusView({ kind, message, onRetry }: StatusViewProps) {
       <Alert icon={<IconAlertTriangle size={18} />} color="red" title="Unable to load data">
         <Text size="sm">{message ?? 'An unexpected error occurred.'}</Text>
         {onRetry && (
-          <Button mt="sm" size="xs" variant="light" leftSection={<IconRefresh size={15} />} onClick={onRetry}>
+          <Button
+            mt="sm"
+            size="xs"
+            variant="light"
+            leftSection={<IconRefresh size={15} />}
+            onClick={onRetry}
+          >
             Try again
           </Button>
         )}
@@ -36,7 +44,9 @@ export function StatusView({ kind, message, onRetry }: StatusViewProps) {
     <Center className="status-view">
       <Stack align="center" gap="xs">
         <IconFolderOff size={28} color="var(--mantine-color-gray-5)" />
-        <Text c="dimmed" size="sm">{message ?? 'No records found.'}</Text>
+        <Text c="dimmed" size="sm">
+          {message ?? 'No records found.'}
+        </Text>
       </Stack>
     </Center>
   );

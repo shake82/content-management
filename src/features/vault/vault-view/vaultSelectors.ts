@@ -18,7 +18,9 @@ export function getVisibleFolders(node: VaultTreeNode, query: string): VaultTree
         child.fullPath,
         ...child.aggregate.secretEngines,
         ...Object.keys(child.aggregate.issueSummaryBySeverity),
-      ].join(' ').toLocaleLowerCase();
+      ]
+        .join(' ')
+        .toLocaleLowerCase();
       return searchable.includes(normalizedQuery);
     })
     .sort((left, right) => left.name.localeCompare(right.name));

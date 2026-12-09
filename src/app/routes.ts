@@ -17,11 +17,7 @@ export function keystoreDetailsRoute({ engine, path, prop }: KeystoreLocation) {
 }
 
 export function vaultPathRoute(path: string) {
-  const encodedPath = path
-    .split('/')
-    .filter(Boolean)
-    .map(encodeURIComponent)
-    .join('/');
+  const encodedPath = path.split('/').filter(Boolean).map(encodeURIComponent).join('/');
   return encodedPath ? `${routes.vault}/${encodedPath}` : routes.vault;
 }
 
@@ -36,22 +32,16 @@ export function clusterSecretRoute(namespace: string, secretId: number) {
 }
 
 export function encodeStagingCertificatePath(path: string) {
-  return path
-    .split('/')
-    .filter(Boolean)
-    .map(encodeURIComponent)
-    .join('/');
+  return path.split('/').filter(Boolean).map(encodeURIComponent).join('/');
 }
 
 export function decodeStagingCertificatePath(path: string) {
-  return path
-    .split('/')
-    .filter(Boolean)
-    .map(decodeURIComponent)
-    .join('/');
+  return path.split('/').filter(Boolean).map(decodeURIComponent).join('/');
 }
 
 export function stagingCertificateDetailRoute(key: string) {
   const encodedKey = encodeStagingCertificatePath(key);
-  return encodedKey ? `${routes.stagingCertificateDetail}/${encodedKey}` : routes.stagingCertificates;
+  return encodedKey
+    ? `${routes.stagingCertificateDetail}/${encodedKey}`
+    : routes.stagingCertificates;
 }

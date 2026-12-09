@@ -37,5 +37,8 @@ export function hasCommonName(entries: readonly CertificateSubjectEntry[]): bool
 }
 
 export function parseAlternateSubjects(value: string): string[] {
-  return value.split(/\r?\n/).map((subject) => subject.trim()).filter(Boolean);
+  return value
+    .split(/\r?\n/)
+    .map((subject) => subject.trim())
+    .filter(Boolean);
 }

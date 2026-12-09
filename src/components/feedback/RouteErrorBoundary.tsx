@@ -38,7 +38,12 @@ class RouteErrorBoundaryInner extends Component<BoundaryProps, BoundaryState> {
       <Alert icon={<IconAlertTriangle size={18} />} color="red" title="Unable to display this page">
         <Text size="sm">{this.state.error.message || 'An unexpected error occurred.'}</Text>
         <Group mt="sm">
-          <Button size="xs" variant="light" leftSection={<IconRefresh size={15} />} onClick={this.retry}>
+          <Button
+            size="xs"
+            variant="light"
+            leftSection={<IconRefresh size={15} />}
+            onClick={this.retry}
+          >
             Try again
           </Button>
         </Group>
@@ -50,8 +55,6 @@ class RouteErrorBoundaryInner extends Component<BoundaryProps, BoundaryState> {
 export function RouteErrorBoundary({ children }: BoundaryProps) {
   const { pathname, search } = useLocation();
   return (
-    <RouteErrorBoundaryInner resetKey={`${pathname}${search}`}>
-      {children}
-    </RouteErrorBoundaryInner>
+    <RouteErrorBoundaryInner resetKey={`${pathname}${search}`}>{children}</RouteErrorBoundaryInner>
   );
 }

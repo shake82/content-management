@@ -19,7 +19,11 @@ export const directNavigationItems: NavigationItem[] = [
   { label: 'Vault View', to: routes.vault, issueFlag: 'vaultIssues' },
   { label: 'Cluster View', to: routes.cluster, issueFlag: 'clusterIssues' },
   { label: 'Certificate View', to: routes.certificates },
-  { label: 'Staging Certificates', to: routes.stagingCertificates, permission: permissions.manageStagingCertificates },
+  {
+    label: 'Staging Certificates',
+    to: routes.stagingCertificates,
+    permission: permissions.manageStagingCertificates,
+  },
 ];
 
 export const toolNavigationItems: NavigationItem[] = [
@@ -34,5 +38,8 @@ export function canAccess(user: CurrentUser, permission?: string) {
 }
 
 export function firstAccessibleRoute(user: CurrentUser) {
-  return navigationItems.find((item) => canAccess(user, item.permission))?.to ?? routes.toolsLocalCertViewer;
+  return (
+    navigationItems.find((item) => canAccess(user, item.permission))?.to ??
+    routes.toolsLocalCertViewer
+  );
 }

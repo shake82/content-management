@@ -1,6 +1,9 @@
 import { screen } from '@testing-library/react';
 import { vi } from 'vitest';
-import { getStagingCertificateKeys, getStagingCertificateStatus } from '../api/stagingCertificateApi';
+import {
+  getStagingCertificateKeys,
+  getStagingCertificateStatus,
+} from '../api/stagingCertificateApi';
 import { getCurrentUser } from '../api/userApi';
 import { getVaultCatalog } from '../api/vaultApi';
 import { catalogFixture } from '../test/fixtures';
@@ -39,7 +42,10 @@ it('protects staging certificate routes and renders them for authorized users', 
 
   expect(await screen.findByRole('heading', { name: 'Staging Certificates' })).toBeInTheDocument();
   expect(await screen.findByRole('link', { name: 'apps/prod/payments' })).toBeInTheDocument();
-  expect(screen.getAllByRole('link', { name: 'Staging Certificates' })[0]).toHaveAttribute('data-variant', 'light');
+  expect(screen.getAllByRole('link', { name: 'Staging Certificates' })[0]).toHaveAttribute(
+    'data-variant',
+    'light',
+  );
 });
 
 it('redirects staging certificate routes when the user lacks permission', async () => {

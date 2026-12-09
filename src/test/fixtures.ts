@@ -1,8 +1,18 @@
-import clusterSample from '../../sample.json';
+import clusterCatalog from '../../public/api/secret/k8scatalog.json';
 import type { ClusterSecret } from '../features/cluster/clusterCatalogTypes';
 import type { VaultCatalogItem } from '../features/vault/vault-view/catalogTypes';
 
-export const clusterCatalogFixture = clusterSample as ClusterSecret[];
+const [tlsSecret] = clusterCatalog;
+
+export const clusterCatalogFixture: ClusterSecret[] = [
+  {
+    ...tlsSecret,
+    certChainDetails: {
+      certificates: tlsSecret.certChainDetails?.certificates ?? [],
+      issues: [{ type: 'EXPIRED_CERTIFICATE', severity: 'HIGH' }],
+    },
+  },
+];
 
 export const catalogFixture: VaultCatalogItem[] = [
   {

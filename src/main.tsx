@@ -13,7 +13,11 @@ const colorSchemeManager = localStorageColorSchemeManager({
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MantineProvider theme={theme} defaultColorScheme="auto" colorSchemeManager={colorSchemeManager}>
+    <MantineProvider
+      theme={theme}
+      defaultColorScheme="auto"
+      colorSchemeManager={colorSchemeManager}
+    >
       <BrowserRouter>
         <App />
       </BrowserRouter>

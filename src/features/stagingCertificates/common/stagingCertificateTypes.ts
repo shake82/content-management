@@ -1,4 +1,7 @@
-import type { KeystoreIssue, KeystoreKeyEntry } from '../../../components/certificates/certificateTypes';
+import type {
+  KeystoreIssue,
+  KeystoreKeyEntry,
+} from '../../../components/certificates/certificateTypes';
 import type { IssueSeverity } from '../../../components/certificates/issueSummary';
 
 export type StagingCertificateIssue = KeystoreIssue;

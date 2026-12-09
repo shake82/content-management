@@ -11,9 +11,15 @@ vi.mock('../../api/userApi', () => ({
 
 it('loads and renders current user information', async () => {
   vi.mocked(getCurrentUser).mockResolvedValue({
-    name: 'Alex Rivera', email: 'alex@example.com', permissions: { 'vault.view': true },
+    name: 'Alex Rivera',
+    email: 'alex@example.com',
+    permissions: { 'vault.view': true },
   });
-  renderApp(<CurrentUserProvider><CurrentUser /></CurrentUserProvider>);
+  renderApp(
+    <CurrentUserProvider>
+      <CurrentUser />
+    </CurrentUserProvider>,
+  );
 
   expect(screen.getByLabelText('Loading current user')).toBeInTheDocument();
   expect(await screen.findByText('Alex Rivera')).toBeInTheDocument();

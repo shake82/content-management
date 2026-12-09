@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import sample from '../../sample.json';
+import { clusterCatalogFixture } from '../test/fixtures';
 import { getJson } from './apiClient';
 import { getClusterCatalog } from './clusterApi';
 
@@ -19,18 +19,26 @@ it('loads the full mock catalog and preserves secrets with optional certificate 
     id: 125,
     certChainDetails: { certificates: null, issues: [issue] },
   };
-  vi.mocked(getJson).mockResolvedValueOnce([...sample, configSecret, secretWithIssue]);
+  vi.mocked(getJson).mockResolvedValueOnce([
+    ...clusterCatalogFixture,
+    configSecret,
+    secretWithIssue,
+  ]);
 
   expect(await getClusterCatalog()).toEqual([
-    ...sample,
+    ...clusterCatalogFixture,
     { ...configSecret, expirationDate: null, certChainDetails: { certificates: [], issues: [] } },
-    { ...secretWithIssue, expirationDate: null, certChainDetails: { certificates: [], issues: [issue] } },
+    {
+      ...secretWithIssue,
+      expirationDate: null,
+      certChainDetails: { certificates: [], issues: [issue] },
+    },
   ]);
   expect(getJson).toHaveBeenCalledWith('/secret/k8scatalog.json');
 });
 
 it('rejects a response that does not contain a catalog array', async () => {
-  vi.mocked(getJson).mockResolvedValueOnce({ items: sample });
+  vi.mocked(getJson).mockResolvedValueOnce({ items: clusterCatalogFixture });
 
   await expect(getClusterCatalog()).rejects.toThrow('Unexpected cluster catalog response.');
 });

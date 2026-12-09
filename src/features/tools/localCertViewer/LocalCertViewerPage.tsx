@@ -20,11 +20,20 @@ export function LocalCertViewerPage() {
       <Stack gap="md">
         <div className="page-heading">
           <Text className="page-eyebrow">Certificate tools</Text>
-          <Title order={1} size="h2">Local Cert Viewer</Title>
-          <Text c="dimmed" mt={4}>Inspect a local certificate, keystore, or encoded secret without adding it to the vault.</Text>
+          <Title order={1} size="h2">
+            Local Cert Viewer
+          </Title>
+          <Text c="dimmed" mt={4}>
+            Inspect a local certificate, keystore, or encoded secret without adding it to the vault.
+          </Text>
         </div>
         {parser.status === 'error' && (
-          <Alert icon={<IconAlertTriangle size={18} />} color="red" title="Unable to parse secret" role="alert">
+          <Alert
+            icon={<IconAlertTriangle size={18} />}
+            color="red"
+            title="Unable to parse secret"
+            role="alert"
+          >
             {parser.error?.message ?? 'An unexpected error occurred.'}
           </Alert>
         )}

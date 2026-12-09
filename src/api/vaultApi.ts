@@ -1,6 +1,9 @@
 import type { VaultCatalogItem } from '../features/vault/vault-view/catalogTypes';
 import type { KeystoreComparison, KeystoreDetails } from '../features/vault/common/detailTypes';
-import { isCompleteKeystoreLocation, type KeystoreLocation } from '../features/vault/common/keystoreLocation';
+import {
+  isCompleteKeystoreLocation,
+  type KeystoreLocation,
+} from '../features/vault/common/keystoreLocation';
 import { getJson } from './apiClient';
 
 export const VAULT_CATALOG_ENDPOINT = '/secret/vaultcatalog';
@@ -38,4 +41,3 @@ export function getKeystoreDetails(location: Partial<KeystoreLocation>): Promise
     params: location,
   });
 }
-

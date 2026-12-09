@@ -1,9 +1,5 @@
 import { mergeIssueSummary } from '../../../components/certificates/issueSummary';
-import type {
-  VaultAggregateSummary,
-  VaultCatalogItem,
-  VaultTreeNode,
-} from './catalogTypes';
+import type { VaultAggregateSummary, VaultCatalogItem, VaultTreeNode } from './catalogTypes';
 
 function emptyAggregate(): VaultAggregateSummary {
   return {

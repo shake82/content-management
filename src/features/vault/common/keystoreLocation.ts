@@ -4,6 +4,8 @@ export interface KeystoreLocation {
   prop: string;
 }
 
-export function isCompleteKeystoreLocation(location: Partial<KeystoreLocation>): location is KeystoreLocation {
+export function isCompleteKeystoreLocation(
+  location: Partial<KeystoreLocation>,
+): location is KeystoreLocation {
   return Boolean(location.engine && location.path && location.prop);
 }

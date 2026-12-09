@@ -17,16 +17,27 @@ export function ParsedSecretResult({ result, onReset }: ParsedSecretResultProps)
           <div>
             <Text className="page-eyebrow">Parsed secret</Text>
             <Group gap="sm">
-              <Title id="parsed-secret-heading" order={2} size="h4">Parse result</Title>
-              <Badge variant="outline" color="blue">{result.type}</Badge>
+              <Title id="parsed-secret-heading" order={2} size="h4">
+                Parse result
+              </Title>
+              <Badge variant="outline" color="blue">
+                {result.type}
+              </Badge>
             </Group>
           </div>
-          <Button variant="default" leftSection={<IconRefresh size={16} />} onClick={onReset}>Parse another</Button>
+          <Button variant="default" leftSection={<IconRefresh size={16} />} onClick={onReset}>
+            Parse another
+          </Button>
         </Group>
-        <Text size="sm" fw={600} mb="xs">Issue summary</Text>
+        <Text size="sm" fw={600} mb="xs">
+          Issue summary
+        </Text>
         <IssueSeveritySummary summary={result.issueSeveritySummary} />
       </section>
-      <KeystoreEntriesTable entries={result.keyEntries} subtitle={`${result.keyEntries.length} parsed entries`} />
+      <KeystoreEntriesTable
+        entries={result.keyEntries}
+        subtitle={`${result.keyEntries.length} parsed entries`}
+      />
     </Stack>
   );
 }

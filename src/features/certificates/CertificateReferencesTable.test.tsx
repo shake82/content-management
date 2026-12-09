@@ -4,7 +4,11 @@ import { certificateCatalogFixture } from './certificateCatalogTestFixture';
 import { CertificateReferencesTable } from './CertificateReferencesTable';
 
 it('renders certificate references with links to keystore details', () => {
-  renderApp(<CertificateReferencesTable references={certificateCatalogFixture.content[0]!.vaultReferences} />);
+  renderApp(
+    <CertificateReferencesTable
+      references={certificateCatalogFixture.content[0]!.vaultReferences}
+    />,
+  );
 
   expect(screen.getByRole('columnheader', { name: 'Path' })).toBeInTheDocument();
   expect(screen.getByRole('columnheader', { name: 'Type' })).toBeInTheDocument();

@@ -13,8 +13,14 @@ it('shows Staging Certificates only when the user has the staging certificate pe
     currentUser: permittedUser,
   });
 
-  expect(screen.getByRole('link', { name: 'Staging Certificates' })).toHaveAttribute('href', '/staging');
-  expect(screen.getByRole('link', { name: 'Staging Certificates' })).toHaveAttribute('data-variant', 'light');
+  expect(screen.getByRole('link', { name: 'Staging Certificates' })).toHaveAttribute(
+    'href',
+    '/staging',
+  );
+  expect(screen.getByRole('link', { name: 'Staging Certificates' })).toHaveAttribute(
+    'data-variant',
+    'light',
+  );
 
   cleanup();
   renderApp(<NavMenu />, {

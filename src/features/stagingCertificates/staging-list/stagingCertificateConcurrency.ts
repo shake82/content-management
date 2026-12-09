@@ -32,9 +32,7 @@ export async function runWithConcurrencyLimit<TInput, TOutput>(
     await runNext();
   }
 
-  await Promise.all(
-    Array.from({ length: Math.min(safeLimit, inputs.length) }, () => runNext()),
-  );
+  await Promise.all(Array.from({ length: Math.min(safeLimit, inputs.length) }, () => runNext()));
 
   return results;
 }

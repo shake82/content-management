@@ -56,9 +56,17 @@ export function CompleteCertificateRequestModal({
     <Modal opened={opened} onClose={close} title="Complete certificate request" size="xl" centered>
       <form onSubmit={(event) => void submit(event)}>
         <Stack gap="md">
-          {validationError && <Alert color="red" title="Missing certificate">{validationError}</Alert>}
+          {validationError && (
+            <Alert color="red" title="Missing certificate">
+              {validationError}
+            </Alert>
+          )}
           {completer.status === 'error' && (
-            <Alert icon={<IconAlertTriangle size={18} />} color="red" title="Unable to upload certificate">
+            <Alert
+              icon={<IconAlertTriangle size={18} />}
+              color="red"
+              title="Unable to upload certificate"
+            >
               {completer.error?.message ?? 'An unexpected error occurred.'}
             </Alert>
           )}
@@ -76,7 +84,9 @@ export function CompleteCertificateRequestModal({
             disabled={loading}
           />
           <Group justify="flex-end">
-            <Button type="button" variant="subtle" onClick={close} disabled={loading}>Cancel</Button>
+            <Button type="button" variant="subtle" onClick={close} disabled={loading}>
+              Cancel
+            </Button>
             <Button type="submit" leftSection={<IconUpload size={16} />} loading={loading}>
               Upload Certificate
             </Button>

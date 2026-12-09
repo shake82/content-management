@@ -35,7 +35,9 @@ it('edits PEM content from typing, clipboard, and selected file', async () => {
   await userEvent.type(screen.getByRole('textbox', { name: 'New Certificate' }), 'typed');
   expect(change).toHaveBeenCalledWith('typed');
 
-  await userEvent.click(screen.getByRole('button', { name: 'Paste New Certificate from clipboard' }));
+  await userEvent.click(
+    screen.getByRole('button', { name: 'Paste New Certificate from clipboard' }),
+  );
   await waitFor(() => expect(change).toHaveBeenCalledWith('clipboard certificate'));
 
   await userEvent.upload(screen.getByLabelText('Choose New Certificate file'), file);

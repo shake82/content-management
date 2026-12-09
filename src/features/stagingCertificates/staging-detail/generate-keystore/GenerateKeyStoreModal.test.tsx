@@ -14,7 +14,10 @@ beforeEach(() => {
 it('requires a parent chain when needed, trims it on submit, and reports success', async () => {
   const close = vi.fn();
   const success = vi.fn();
-  vi.mocked(generateKeyStore).mockResolvedValue({ hasMissingKeyStore: false, certificateRequestInfo: null });
+  vi.mocked(generateKeyStore).mockResolvedValue({
+    hasMissingKeyStore: false,
+    certificateRequestInfo: null,
+  });
 
   renderApp(
     <GenerateKeyStoreModal
@@ -29,10 +32,18 @@ it('requires a parent chain when needed, trims it on submit, and reports success
   await userEvent.click(screen.getByRole('button', { name: 'Generate' }));
   expect(screen.getByText('Parent Chain is required.')).toBeInTheDocument();
 
-  await userEvent.type(screen.getByRole('textbox', { name: 'Parent Chain' }), '  -----BEGIN CERTIFICATE-----parent  ');
+  await userEvent.type(
+    screen.getByRole('textbox', { name: 'Parent Chain' }),
+    '  -----BEGIN CERTIFICATE-----parent  ',
+  );
   await userEvent.click(screen.getByRole('button', { name: 'Generate' }));
 
-  await waitFor(() => expect(generateKeyStore).toHaveBeenCalledWith('apps/prod/payments', '-----BEGIN CERTIFICATE-----parent'));
+  await waitFor(() =>
+    expect(generateKeyStore).toHaveBeenCalledWith(
+      'apps/prod/payments',
+      '-----BEGIN CERTIFICATE-----parent',
+    ),
+  );
   await waitFor(() => expect(close).toHaveBeenCalledOnce());
   expect(success).toHaveBeenCalledOnce();
 });
@@ -53,7 +64,9 @@ it('omits parent chain upload when it is not allowed and keeps API errors in the
   );
 
   expect(screen.queryByRole('textbox', { name: 'Parent Chain' })).not.toBeInTheDocument();
-  expect(screen.getByText('Both public and private keys are already present. Click to Generate.')).toBeInTheDocument();
+  expect(
+    screen.getByText('Both public and private keys are already present. Click to Generate.'),
+  ).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Generate' }));
 
   await waitFor(() => expect(generateKeyStore).toHaveBeenCalledWith('apps/prod/payments', ''));

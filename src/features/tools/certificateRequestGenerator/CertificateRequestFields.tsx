@@ -1,4 +1,14 @@
-import { Button, Group, Pill, Select, Stack, Text, Textarea, TextInput, Title } from '@mantine/core';
+import {
+  Button,
+  Group,
+  Pill,
+  Select,
+  Stack,
+  Text,
+  Textarea,
+  TextInput,
+  Title,
+} from '@mantine/core';
 import { IconPlus, IconShieldLock } from '@tabler/icons-react';
 import { useId, useRef, useState, type FormEvent } from 'react';
 import {
@@ -36,7 +46,10 @@ export function CertificateRequestFields({
   const nextId = useRef(0);
   const subjectValueId = useId();
   const [subjects, setSubjects] = useState<EditableSubjectEntry[]>(() =>
-    [...DEFAULT_SUBJECTS, ...defaultSubjects].map((subject) => ({ ...subject, id: nextId.current++ })),
+    [...DEFAULT_SUBJECTS, ...defaultSubjects].map((subject) => ({
+      ...subject,
+      id: nextId.current++,
+    })),
   );
   const [subjectCode, setSubjectCode] = useState<SubjectCode>('CN');
   const [subjectValue, setSubjectValue] = useState('');
@@ -72,8 +85,12 @@ export function CertificateRequestFields({
     <form onSubmit={submit}>
       <Stack gap="xl">
         <div>
-          <Title order={2} size="h4" mb="xs">Subject</Title>
-          <Text size="sm" c="dimmed" mb="md">Add the distinguished-name fields for the certificate request.</Text>
+          <Title order={2} size="h4" mb="xs">
+            Subject
+          </Title>
+          <Text size="sm" c="dimmed" mb="md">
+            Add the distinguished-name fields for the certificate request.
+          </Text>
           <div className="certificate-request-subject-row">
             <Select
               label="Subject field"
@@ -117,11 +134,17 @@ export function CertificateRequestFields({
               </Pill>
             ))}
           </Pill.Group>
-          {validationError && <Text c="red" size="sm" mt="xs" role="alert">{validationError}</Text>}
+          {validationError && (
+            <Text c="red" size="sm" mt="xs" role="alert">
+              {validationError}
+            </Text>
+          )}
         </div>
 
         <div>
-          <Title order={2} size="h4" mb="xs">Alternate subjects</Title>
+          <Title order={2} size="h4" mb="xs">
+            Alternate subjects
+          </Title>
           <Textarea
             label="Alternate DNS subjects"
             description="Enter one DNS subject per line. Blank lines are ignored."

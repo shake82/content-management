@@ -27,13 +27,29 @@ export function ClusterSecretsTable({ rows }: { rows: readonly ClusterSecretRow[
 
             return (
               <Table.Tr key={secret.id}>
-                <Table.Td><Anchor component={Link} to={to} size="sm" fw={600}>{secret.name}</Anchor></Table.Td>
+                <Table.Td>
+                  <Anchor component={Link} to={to} size="sm" fw={600}>
+                    {secret.name}
+                  </Anchor>
+                </Table.Td>
                 <Table.Td>#{secret.id}</Table.Td>
-                <Table.Td><Badge variant="outline" color="gray">{secret.type}</Badge></Table.Td>
-                <Table.Td><Badge variant="outline" color="gray">{secret.entryType}</Badge></Table.Td>
+                <Table.Td>
+                  <Badge variant="outline" color="gray">
+                    {secret.type}
+                  </Badge>
+                </Table.Td>
+                <Table.Td>
+                  <Badge variant="outline" color="gray">
+                    {secret.entryType}
+                  </Badge>
+                </Table.Td>
                 <Table.Td>{formatKeystoreDate(secret.expirationDate)}</Table.Td>
-                <Table.Td><IssueSummaryBadges summary={issueSummaryBySeverity} appearance="table" /></Table.Td>
-                <Table.Td><RowActionLink to={to} label={`View secret ${secret.name}`} /></Table.Td>
+                <Table.Td>
+                  <IssueSummaryBadges summary={issueSummaryBySeverity} appearance="table" />
+                </Table.Td>
+                <Table.Td>
+                  <RowActionLink to={to} label={`View secret ${secret.name}`} />
+                </Table.Td>
               </Table.Tr>
             );
           })}

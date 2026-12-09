@@ -11,14 +11,22 @@ export function AppLayout({ issueStatus }: { issueStatus?: IssueStatus }) {
   return (
     <AppShell
       header={{ height: 68 }}
-      navbar={{ width: 260, breakpoint: navigationBreakpoint, collapsed: { desktop: true, mobile: !opened } }}
+      navbar={{
+        width: 260,
+        breakpoint: navigationBreakpoint,
+        collapsed: { desktop: true, mobile: !opened },
+      }}
       padding={{ base: 'md', sm: 'xl' }}
     >
       <AppShell.Header className="app-header">
         <AppHeader mobileOpened={opened} onMobileToggle={toggle} issueStatus={issueStatus} />
       </AppShell.Header>
-      <AppShell.Navbar p="md"><NavMenu orientation="vertical" onNavigate={close} issueStatus={issueStatus} /></AppShell.Navbar>
-      <AppShell.Main><Outlet /></AppShell.Main>
+      <AppShell.Navbar p="md">
+        <NavMenu orientation="vertical" onNavigate={close} issueStatus={issueStatus} />
+      </AppShell.Navbar>
+      <AppShell.Main>
+        <Outlet />
+      </AppShell.Main>
     </AppShell>
   );
 }

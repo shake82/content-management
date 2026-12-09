@@ -27,19 +27,38 @@ export function VaultItemsTable({ items }: VaultItemsTableProps) {
         <Table.Tbody>
           {items.map((item) => (
             <Table.Tr key={item.catalogId}>
-              <Table.Td><Text size="sm" fw={600}>#{item.catalogId}</Text></Table.Td>
-              <Table.Td><Code>{item.property}</Code></Table.Td>
-              <Table.Td><Badge variant="outline" color="gray">{item.type}</Badge></Table.Td>
-              <Table.Td><Text size="sm">v{item.secretVersion}</Text></Table.Td>
+              <Table.Td>
+                <Text size="sm" fw={600}>
+                  #{item.catalogId}
+                </Text>
+              </Table.Td>
+              <Table.Td>
+                <Code>{item.property}</Code>
+              </Table.Td>
+              <Table.Td>
+                <Badge variant="outline" color="gray">
+                  {item.type}
+                </Badge>
+              </Table.Td>
+              <Table.Td>
+                <Text size="sm">v{item.secretVersion}</Text>
+              </Table.Td>
               <Table.Td>
                 <KeyContentsBadges counts={item.secretSummary.keyCountsByType} />
               </Table.Td>
               <Table.Td>
-                <IssueSummaryBadges summary={item.secretSummary.issueSummaryBySeverity} appearance="table" />
+                <IssueSummaryBadges
+                  summary={item.secretSummary.issueSummaryBySeverity}
+                  appearance="table"
+                />
               </Table.Td>
               <Table.Td>
                 <RowActionLink
-                  to={keystoreDetailsRoute({ engine: item.secretEngine, path: item.path, prop: item.property })}
+                  to={keystoreDetailsRoute({
+                    engine: item.secretEngine,
+                    path: item.path,
+                    prop: item.property,
+                  })}
                   label={`View keystore #${item.catalogId}`}
                 />
               </Table.Td>

@@ -22,11 +22,20 @@ export function CertificateRequestGeneratorPage() {
       <Stack gap="md">
         <div className="page-heading">
           <Text className="page-eyebrow">Certificate tools</Text>
-          <Title order={1} size="h2">Certificate Request Generator</Title>
-          <Text c="dimmed" mt={4}>Build a subject and generate a private key with a certificate signing request.</Text>
+          <Title order={1} size="h2">
+            Certificate Request Generator
+          </Title>
+          <Text c="dimmed" mt={4}>
+            Build a subject and generate a private key with a certificate signing request.
+          </Text>
         </div>
         {generator.status === 'error' && (
-          <Alert icon={<IconAlertTriangle size={18} />} color="red" title="Unable to generate request" role="alert">
+          <Alert
+            icon={<IconAlertTriangle size={18} />}
+            color="red"
+            title="Unable to generate request"
+            role="alert"
+          >
             {generator.error?.message ?? 'An unexpected error occurred.'}
           </Alert>
         )}

@@ -1,5 +1,8 @@
 import type { KeystoreKeyEntry } from '../components/certificates/certificateTypes';
-import type { ParseSecretRequest, ParsedSecretResponse } from '../features/tools/localCertViewer/localCertViewerTypes';
+import type {
+  ParseSecretRequest,
+  ParsedSecretResponse,
+} from '../features/tools/localCertViewer/localCertViewerTypes';
 import type {
   GenerateCertificateRequestPayload,
   GenerateCertificateRequestResponse,
@@ -19,16 +22,21 @@ function normalizeEntries(entries: KeystoreKeyEntry[] | undefined): KeystoreKeyE
 
 export async function parseSecret(request: ParseSecretRequest): Promise<ParsedSecretResponse> {
   const formData = new FormData();
-  const file = request.sourceType === 'file'
-    ? request.file
-    : new File([request.content], request.fileName ?? 'secret.txt', { type: 'text/plain' });
+  const file =
+    request.sourceType === 'file'
+      ? request.file
+      : new File([request.content], request.fileName ?? 'secret.txt', { type: 'text/plain' });
 
   formData.append('file', file);
-  const response = await postFormData<Partial<ParsedSecretResponse>>(PARSE_SECRET_ENDPOINT, formData, {
-    headers: {
-      'Content-Type': 'multipart/form-data',
+  const response = await postFormData<Partial<ParsedSecretResponse>>(
+    PARSE_SECRET_ENDPOINT,
+    formData,
+    {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
     },
-  });
+  );
 
   return {
     type: response.type ?? 'Unknown',

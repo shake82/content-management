@@ -27,25 +27,48 @@ export function VaultTable({ folders, onOpen }: VaultTableProps) {
             <Table.Tr key={folder.fullPath}>
               <Table.Td>
                 <Group gap="sm" wrap="nowrap">
-                  <IconFolder size={19} color="var(--mantine-color-blue-7)" fill="var(--mantine-color-blue-1)" />
+                  <IconFolder
+                    size={19}
+                    color="var(--mantine-color-blue-7)"
+                    fill="var(--mantine-color-blue-1)"
+                  />
                   <div>
-                    <Text component="button" className="folder-link" fw={600} onClick={() => onOpen(folder)}>
+                    <Text
+                      component="button"
+                      className="folder-link"
+                      fw={600}
+                      onClick={() => onOpen(folder)}
+                    >
                       {folder.name}
                     </Text>
-                    <Text size="xs" c="dimmed">{folder.fullPath}</Text>
+                    <Text size="xs" c="dimmed">
+                      {folder.fullPath}
+                    </Text>
                   </div>
                 </Group>
               </Table.Td>
-              <Table.Td><Text size="sm" fw={600}>{folder.aggregate.itemCount}</Text></Table.Td>
+              <Table.Td>
+                <Text size="sm" fw={600}>
+                  {folder.aggregate.itemCount}
+                </Text>
+              </Table.Td>
               <Table.Td>
                 <KeyContentsBadges counts={folder.aggregate.keyCountByType} />
               </Table.Td>
               <Table.Td>
-                <IssueSummaryBadges summary={folder.aggregate.issueSummaryBySeverity} appearance="table" />
+                <IssueSummaryBadges
+                  summary={folder.aggregate.issueSummaryBySeverity}
+                  appearance="table"
+                />
               </Table.Td>
               <Table.Td>
                 <Tooltip label={`Open ${folder.name}`}>
-                  <ActionIcon variant="subtle" color="blue" aria-label={`Open ${folder.name}`} onClick={() => onOpen(folder)}>
+                  <ActionIcon
+                    variant="subtle"
+                    color="blue"
+                    aria-label={`Open ${folder.name}`}
+                    onClick={() => onOpen(folder)}
+                  >
                     <IconChevronRight size={18} />
                   </ActionIcon>
                 </Tooltip>

@@ -1,4 +1,4 @@
-import { ActionIcon, Anchor, Table, Text, Tooltip } from '@mantine/core';
+import { ActionIcon, Anchor, Table, Tooltip } from '@mantine/core';
 import { IconArrowRight } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import { stagingCertificateDetailRoute } from '../../../app/routes';
@@ -30,7 +30,14 @@ export function StagingCertificatesTable({
           {keys.map((key) => (
             <Table.Tr key={key}>
               <Table.Td className="staging-certificates-name-column">
-                <Anchor component={Link} to={stagingCertificateDetailRoute(key)} size="sm" fw={600} title={key} className="staging-certificates-name-link">
+                <Anchor
+                  component={Link}
+                  to={stagingCertificateDetailRoute(key)}
+                  size="sm"
+                  fw={600}
+                  title={key}
+                  className="staging-certificates-name-link"
+                >
                   {key}
                 </Anchor>
               </Table.Td>

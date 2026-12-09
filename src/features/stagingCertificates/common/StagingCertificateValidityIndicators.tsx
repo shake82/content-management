@@ -49,9 +49,16 @@ export function StagingCertificateValidityIndicators({
 }) {
   if (!state || state.status === 'idle' || state.status === 'loading') {
     return (
-      <Group gap={6} wrap="wrap" aria-label="Status loading" className="staging-certificate-status-badges">
+      <Group
+        gap={6}
+        wrap="wrap"
+        aria-label="Status loading"
+        className="staging-certificate-status-badges"
+      >
         <Loader size="xs" />
-        <Badge color="gray" variant="light" className="staging-certificate-status-badge">Loading</Badge>
+        <Badge color="gray" variant="light" className="staging-certificate-status-badge">
+          Loading
+        </Badge>
       </Group>
     );
   }
@@ -60,13 +67,24 @@ export function StagingCertificateValidityIndicators({
     return (
       <Group gap={6} wrap="wrap" className="staging-certificate-status-badges">
         <Tooltip label={state.error.message}>
-          <Badge color="red" variant="light" leftSection={<IconAlertTriangle size={13} />} className="staging-certificate-status-badge">
+          <Badge
+            color="red"
+            variant="light"
+            leftSection={<IconAlertTriangle size={13} />}
+            className="staging-certificate-status-badge"
+          >
             Error
           </Badge>
         </Tooltip>
         {onRetry && (
           <Tooltip label="Retry status">
-            <ActionIcon aria-label="Retry status" size="sm" variant="subtle" color="red" onClick={onRetry}>
+            <ActionIcon
+              aria-label="Retry status"
+              size="sm"
+              variant="subtle"
+              color="red"
+              onClick={onRetry}
+            >
               <IconRefresh size={15} />
             </ActionIcon>
           </Tooltip>
@@ -93,8 +111,12 @@ export function StagingCertificateValidityIndicators({
   return (
     <Group gap={6} wrap="wrap" className="staging-certificate-status-badges">
       {issueLabels.length > 0 ? (
-        <Tooltip label={issueLabels.join('\n')} multiline>{validityBadge}</Tooltip>
-      ) : validityBadge}
+        <Tooltip label={issueLabels.join('\n')} multiline>
+          {validityBadge}
+        </Tooltip>
+      ) : (
+        validityBadge
+      )}
       {model.workflow.map((workflow) => (
         <Tooltip label={workflowLabels[workflow]} key={workflow}>
           <Badge

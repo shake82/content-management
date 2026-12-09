@@ -27,7 +27,10 @@ it('supports entries with a null certificate list', async () => {
   };
   renderApp(<KeystoreEntriesTable entries={[entry]} />);
 
-  await userEvent.type(screen.getByRole('textbox', { name: 'Search key entries' }), 'certificate-free');
+  await userEvent.type(
+    screen.getByRole('textbox', { name: 'Search key entries' }),
+    'certificate-free',
+  );
   expect(screen.getByText('certificate-free-entry')).toBeInTheDocument();
 
   await userEvent.click(screen.getByRole('button', { name: 'Expand certificate-free-entry' }));

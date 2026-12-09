@@ -1,4 +1,15 @@
-import { ActionIcon, Box, Divider, Group, Pagination, Stack, Text, TextInput, Title, Tooltip } from '@mantine/core';
+import {
+  ActionIcon,
+  Box,
+  Divider,
+  Group,
+  Pagination,
+  Stack,
+  Text,
+  TextInput,
+  Title,
+  Tooltip,
+} from '@mantine/core';
 import { useDebouncedValue } from '@mantine/hooks';
 import { IconSearch, IconX } from '@tabler/icons-react';
 import { useState } from 'react';
@@ -13,7 +24,11 @@ export function CertificateViewPage() {
   const [pageNumber, setPageNumber] = useState(0);
   const [search, setSearch] = useState('');
   const [debouncedSearch] = useDebouncedValue(search, SEARCH_DEBOUNCE_MS);
-  const { status, data, error, refetch } = useCertificateCatalog(pageNumber, PAGE_SIZE, debouncedSearch);
+  const { status, data, error, refetch } = useCertificateCatalog(
+    pageNumber,
+    PAGE_SIZE,
+    debouncedSearch,
+  );
 
   const updateSearch = (value: string) => {
     setSearch(value);
@@ -28,21 +43,32 @@ export function CertificateViewPage() {
       <Group justify="space-between" align="flex-end" mb="lg" className="page-heading">
         <div>
           <Text className="page-eyebrow">Certificate inventory</Text>
-          <Title order={1} size="h2">Certificate View</Title>
-          <Text c="dimmed" size="sm" mt={4}>Review certificate health and locate every keystore reference.</Text>
+          <Title order={1} size="h2">
+            Certificate View
+          </Title>
+          <Text c="dimmed" size="sm" mt={4}>
+            Review certificate health and locate every keystore reference.
+          </Text>
         </div>
         <TextInput
           className="certificate-view-search"
           aria-label="Search certificates"
           placeholder="Search certificates"
           leftSection={<IconSearch size={16} />}
-          rightSection={search ? (
-            <Tooltip label="Clear search">
-              <ActionIcon variant="subtle" color="gray" aria-label="Clear search" onClick={() => updateSearch('')}>
-                <IconX size={16} />
-              </ActionIcon>
-            </Tooltip>
-          ) : undefined}
+          rightSection={
+            search ? (
+              <Tooltip label="Clear search">
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  aria-label="Clear search"
+                  onClick={() => updateSearch('')}
+                >
+                  <IconX size={16} />
+                </ActionIcon>
+              </Tooltip>
+            ) : undefined
+          }
           value={search}
           onChange={(event) => updateSearch(event.currentTarget.value)}
         />
@@ -50,16 +76,30 @@ export function CertificateViewPage() {
 
       <section aria-labelledby="certificate-heading">
         <Group justify="space-between" mb="xs">
-          <Title id="certificate-heading" order={2} size="h4">Certificates</Title>
-          {data && <Text size="sm" c="dimmed">{data.totalElements} total</Text>}
+          <Title id="certificate-heading" order={2} size="h4">
+            Certificates
+          </Title>
+          {data && (
+            <Text size="sm" c="dimmed">
+              {data.totalElements} total
+            </Text>
+          )}
         </Group>
         <Divider />
-        {status === 'idle' || status === 'loading' ? <StatusView kind="loading" message="Loading certificates..." /> : null}
-        {status === 'error' ? <StatusView kind="error" message={error?.message} onRetry={refetch} /> : null}
+        {status === 'idle' || status === 'loading' ? (
+          <StatusView kind="loading" message="Loading certificates..." />
+        ) : null}
+        {status === 'error' ? (
+          <StatusView kind="error" message={error?.message} onRetry={refetch} />
+        ) : null}
         {noResults ? (
           <StatusView
             kind="empty"
-            message={debouncedSearch.trim() ? `No certificates match “${debouncedSearch.trim()}”.` : 'The certificate catalog is empty.'}
+            message={
+              debouncedSearch.trim()
+                ? `No certificates match “${debouncedSearch.trim()}”.`
+                : 'The certificate catalog is empty.'
+            }
           />
         ) : null}
         {status === 'success' && content.length > 0 ? (

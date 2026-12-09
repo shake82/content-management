@@ -43,7 +43,12 @@ export function NewStagingCertificateModal({
   return (
     <Modal opened={opened} onClose={close} title="New staging certificate" size="lg" centered>
       {creator.status === 'error' && (
-        <Alert icon={<IconAlertTriangle size={18} />} color="red" title="Unable to create staging certificate" mb="md">
+        <Alert
+          icon={<IconAlertTriangle size={18} />}
+          color="red"
+          title="Unable to create staging certificate"
+          mb="md"
+        >
           {creator.error?.message ?? 'An unexpected error occurred.'}
         </Alert>
       )}

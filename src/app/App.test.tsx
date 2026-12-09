@@ -18,7 +18,9 @@ vi.mock('../api/issueStatusApi', () => ({
 
 it('redirects to the default Vault View and renders the application header', async () => {
   vi.mocked(getCurrentUser).mockResolvedValue({
-    name: 'Maya Chen', email: 'maya@example.com', permissions: {},
+    name: 'Maya Chen',
+    email: 'maya@example.com',
+    permissions: {},
   });
   vi.mocked(getVaultCatalog).mockResolvedValue(catalogFixture);
   renderApp(<App />);
@@ -26,13 +28,18 @@ it('redirects to the default Vault View and renders the application header', asy
   expect(screen.getByText('PHO')).toBeInTheDocument();
   expect(await screen.findByRole('heading', { name: 'Vault View' })).toBeInTheDocument();
   expect(screen.getAllByRole('link', { name: 'Vault View' })).toHaveLength(2);
-  expect(screen.getAllByRole('link', { name: 'Vault View' })[0]).toHaveAttribute('data-variant', 'light');
+  expect(screen.getAllByRole('link', { name: 'Vault View' })[0]).toHaveAttribute(
+    'data-variant',
+    'light',
+  );
   expect(screen.getByText('Maya Chen')).toBeInTheDocument();
 });
 
 it('reuses the loaded vault catalog when navigating between paths', async () => {
   vi.mocked(getCurrentUser).mockResolvedValue({
-    name: 'Maya Chen', email: 'maya@example.com', permissions: {},
+    name: 'Maya Chen',
+    email: 'maya@example.com',
+    permissions: {},
   });
   vi.mocked(getVaultCatalog).mockClear();
   vi.mocked(getVaultCatalog).mockResolvedValue(catalogFixture);
@@ -47,41 +54,60 @@ it('reuses the loaded vault catalog when navigating between paths', async () => 
 
 it('renders Certificate View at its header navigation route', async () => {
   vi.mocked(getCurrentUser).mockResolvedValue({
-    name: 'Maya Chen', email: 'maya@example.com', permissions: {},
+    name: 'Maya Chen',
+    email: 'maya@example.com',
+    permissions: {},
   });
   vi.mocked(getCertificateCatalog).mockResolvedValue(certificateCatalogFixture);
   renderApp(<App />, { route: '/certificates' });
 
   expect(await screen.findByRole('heading', { name: 'Certificate View' })).toBeInTheDocument();
-  expect(screen.getAllByRole('link', { name: 'Certificate View' })[0]).toHaveAttribute('data-variant', 'light');
+  expect(screen.getAllByRole('link', { name: 'Certificate View' })[0]).toHaveAttribute(
+    'data-variant',
+    'light',
+  );
   expect(screen.getByText('Payments leaf certificate')).toBeInTheDocument();
 });
 
 it('renders Local Cert Viewer at its tools route', async () => {
   vi.mocked(getCurrentUser).mockResolvedValue({
-    name: 'Maya Chen', email: 'maya@example.com', permissions: {},
+    name: 'Maya Chen',
+    email: 'maya@example.com',
+    permissions: {},
   });
   renderApp(<App />, { route: '/tools/local-cert-viewer' });
 
   expect(await screen.findByRole('heading', { name: 'Local Cert Viewer' })).toBeInTheDocument();
   expect(screen.getByRole('tab', { name: 'Upload file' })).toBeInTheDocument();
-  expect(screen.getAllByRole('button', { name: /Tools/ })[0]).toHaveAttribute('data-variant', 'light');
+  expect(screen.getAllByRole('button', { name: /Tools/ })[0]).toHaveAttribute(
+    'data-variant',
+    'light',
+  );
 });
 
 it('renders Certificate Request Generator at its tools route', async () => {
   vi.mocked(getCurrentUser).mockResolvedValue({
-    name: 'Maya Chen', email: 'maya@example.com', permissions: {},
+    name: 'Maya Chen',
+    email: 'maya@example.com',
+    permissions: {},
   });
   renderApp(<App />, { route: '/tools/certificate-request-generator' });
 
-  expect(await screen.findByRole('heading', { name: 'Certificate Request Generator' })).toBeInTheDocument();
+  expect(
+    await screen.findByRole('heading', { name: 'Certificate Request Generator' }),
+  ).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Generate request' })).toBeInTheDocument();
-  expect(screen.getAllByRole('button', { name: /Tools/ })[0]).toHaveAttribute('data-variant', 'light');
+  expect(screen.getAllByRole('button', { name: /Tools/ })[0]).toHaveAttribute(
+    'data-variant',
+    'light',
+  );
 });
 
 it('redirects removed placeholder routes to Vault View', async () => {
   vi.mocked(getCurrentUser).mockResolvedValue({
-    name: 'Maya Chen', email: 'maya@example.com', permissions: {},
+    name: 'Maya Chen',
+    email: 'maya@example.com',
+    permissions: {},
   });
   vi.mocked(getVaultCatalog).mockResolvedValue(catalogFixture);
 

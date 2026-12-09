@@ -27,7 +27,9 @@ export function getCertificateCatalogValidity(
   }
 
   const statuses = new Set(
-    item.certChainDetails.certificates.flatMap((certificate) => getCertificateStatuses(certificate, now)),
+    item.certChainDetails.certificates.flatMap((certificate) =>
+      getCertificateStatuses(certificate, now),
+    ),
   );
   const invalidStatusNames: CertificateStatus[] = ['Expired', 'Not Started', 'Revoked'];
   const invalidStatuses = invalidStatusNames.filter((status) => statuses.has(status));

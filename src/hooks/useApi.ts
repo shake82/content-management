@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type DependencyList } from 'react';
 import type { ApiState } from '../api/apiState';
 
-export function useApi<T>(request: () => Promise<T>, dependencies: DependencyList = []): ApiState<T> {
+export function useApi<T>(
+  request: () => Promise<T>,
+  dependencies: DependencyList = [],
+): ApiState<T> {
   const requestRef = useRef(request);
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<Omit<ApiState<T>, 'refetch'>>({ status: 'idle' });
@@ -14,7 +17,8 @@ export function useApi<T>(request: () => Promise<T>, dependencies: DependencyLis
     let active = true;
     setState((previous) => ({ ...previous, status: 'loading', error: undefined }));
 
-    requestRef.current()
+    requestRef
+      .current()
       .then((data) => {
         if (active) setState({ status: 'success', data });
       })
@@ -28,6 +32,7 @@ export function useApi<T>(request: () => Promise<T>, dependencies: DependencyLis
     return () => {
       active = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- The caller supplies the values that trigger a fresh request.
   }, [attempt, ...dependencies]);
 
   const refetch = useCallback(() => setAttempt((value) => value + 1), []);

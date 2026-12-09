@@ -19,7 +19,10 @@ export function IssueTooltipContent({ issues }: { issues: IssueTooltipItem[] }) 
   );
 }
 
-export function issueSummaryTooltipItems(severity: IssueSeverity, issueCounts: Record<string, number>) {
+export function issueSummaryTooltipItems(
+  severity: IssueSeverity,
+  issueCounts: Record<string, number>,
+) {
   return Object.entries(issueCounts)
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([type, count]) => ({ severity, type, count }));

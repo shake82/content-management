@@ -34,10 +34,23 @@ function AppRoutes({ issueStatus }: { issueStatus?: IssueStatus }) {
         <Route path={`${routes.vault}/*`} element={routePage(<VaultViewPage />)} />
         <Route path={routes.cluster} element={routePage(<ClusterViewPage />)} />
         <Route path={routes.certificates} element={routePage(<CertificateViewPage />)} />
-        <Route path={routes.stagingCertificates} element={routePage(protectedPage(permissions.manageStagingCertificates, <StagingCertificatesPage />))} />
-        <Route path={`${routes.stagingCertificateDetail}/*`} element={routePage(protectedPage(permissions.manageStagingCertificates, <StagingCertificateDetailPage />))} />
+        <Route
+          path={routes.stagingCertificates}
+          element={routePage(
+            protectedPage(permissions.manageStagingCertificates, <StagingCertificatesPage />),
+          )}
+        />
+        <Route
+          path={`${routes.stagingCertificateDetail}/*`}
+          element={routePage(
+            protectedPage(permissions.manageStagingCertificates, <StagingCertificateDetailPage />),
+          )}
+        />
         <Route path={routes.toolsLocalCertViewer} element={routePage(<LocalCertViewerPage />)} />
-        <Route path={routes.toolsCertificateRequestGenerator} element={routePage(<CertificateRequestGeneratorPage />)} />
+        <Route
+          path={routes.toolsCertificateRequestGenerator}
+          element={routePage(<CertificateRequestGeneratorPage />)}
+        />
         <Route path="*" element={<Navigate to={routes.vault} replace />} />
       </Route>
     </Routes>
@@ -52,5 +65,9 @@ export function App() {
     return issueStatusRequest.current;
   });
 
-  return <CurrentUserProvider><AppRoutes issueStatus={issueStatus} /></CurrentUserProvider>;
+  return (
+    <CurrentUserProvider>
+      <AppRoutes issueStatus={issueStatus} />
+    </CurrentUserProvider>
+  );
 }

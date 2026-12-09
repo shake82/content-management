@@ -11,12 +11,19 @@ interface AppRenderOptions extends Omit<RenderOptions, 'wrapper'> {
   currentUser?: CurrentUser;
 }
 
-export function renderApp(ui: ReactElement, { route = '/', currentUser, ...options }: AppRenderOptions = {}) {
+export function renderApp(
+  ui: ReactElement,
+  { route = '/', currentUser, ...options }: AppRenderOptions = {},
+) {
   const content = currentUser ? (
-    <CurrentUserStateProvider state={{ status: 'success', data: currentUser, refetch: () => undefined }}>
+    <CurrentUserStateProvider
+      state={{ status: 'success', data: currentUser, refetch: () => undefined }}
+    >
       {ui}
     </CurrentUserStateProvider>
-  ) : ui;
+  ) : (
+    ui
+  );
 
   return render(
     <MantineProvider theme={theme}>

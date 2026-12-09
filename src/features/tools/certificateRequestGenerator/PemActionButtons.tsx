@@ -31,11 +31,21 @@ export function PemActionButtons({ contents, fileName, label }: PemActionButtons
       </Text>
       <Tooltip label={`Copy ${label}`}>
         <ActionIcon variant="subtle" aria-label={`Copy ${label}`} onClick={() => void copy()}>
-          {copyState === 'copied' ? <IconCheck size={17} /> : copyState === 'error' ? <IconExclamationCircle size={17} /> : <IconClipboard size={17} />}
+          {copyState === 'copied' ? (
+            <IconCheck size={17} />
+          ) : copyState === 'error' ? (
+            <IconExclamationCircle size={17} />
+          ) : (
+            <IconClipboard size={17} />
+          )}
         </ActionIcon>
       </Tooltip>
       <Tooltip label={`Download ${label}`}>
-        <ActionIcon variant="subtle" aria-label={`Download ${label}`} onClick={() => downloadTextFile(contents, fileName)}>
+        <ActionIcon
+          variant="subtle"
+          aria-label={`Download ${label}`}
+          onClick={() => downloadTextFile(contents, fileName)}
+        >
           <IconDownload size={17} />
         </ActionIcon>
       </Tooltip>

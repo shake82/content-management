@@ -16,7 +16,9 @@ function normalizeEntries(entries: KeystoreKeyEntry[]) {
   }));
 }
 
-export function StagingCertificateKeyPairSection({ keyPair }: StagingCertificateKeyPairSectionProps) {
+export function StagingCertificateKeyPairSection({
+  keyPair,
+}: StagingCertificateKeyPairSectionProps) {
   if (!keyPair) return null;
 
   return (

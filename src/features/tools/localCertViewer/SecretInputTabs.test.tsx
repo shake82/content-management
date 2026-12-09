@@ -10,6 +10,9 @@ it('switches between file and text input modes', async () => {
   expect(screen.getByRole('tab', { name: 'Upload file' })).toHaveAttribute('aria-selected', 'true');
   expect(screen.getByText('Drop a certificate or secret file here')).toBeVisible();
   await userEvent.click(screen.getByRole('tab', { name: 'Paste secret' }));
-  expect(screen.getByRole('tab', { name: 'Paste secret' })).toHaveAttribute('aria-selected', 'true');
+  expect(screen.getByRole('tab', { name: 'Paste secret' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
   expect(screen.getByRole('textbox', { name: 'Secret Value' })).toBeVisible();
 });

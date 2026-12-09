@@ -7,7 +7,9 @@ import { useRenderedStagingCertificateStatuses } from './useRenderedStagingCerti
 import { useStagingCertificateKeys } from './useStagingCertificateKeys';
 
 vi.mock('./useStagingCertificateKeys', () => ({ useStagingCertificateKeys: vi.fn() }));
-vi.mock('./useRenderedStagingCertificateStatuses', () => ({ useRenderedStagingCertificateStatuses: vi.fn() }));
+vi.mock('./useRenderedStagingCertificateStatuses', () => ({
+  useRenderedStagingCertificateStatuses: vi.fn(),
+}));
 
 const stagingKeys = Array.from({ length: 16 }, (_, index) => `apps/prod/cert-${index + 1}`);
 
@@ -34,7 +36,10 @@ it('renders keys with client-side filtering, paging, visible status loading, and
   expect(useRenderedStagingCertificateStatuses).toHaveBeenLastCalledWith(['apps/prod/cert-16']);
 
   await userEvent.clear(screen.getByRole('textbox', { name: 'Filter staging certificates' }));
-  await userEvent.type(screen.getByRole('textbox', { name: 'Filter staging certificates' }), 'cert-3');
+  await userEvent.type(
+    screen.getByRole('textbox', { name: 'Filter staging certificates' }),
+    'cert-3',
+  );
   expect(screen.getByRole('link', { name: 'apps/prod/cert-3' })).toBeInTheDocument();
   expect(screen.queryByRole('link', { name: 'apps/prod/cert-16' })).not.toBeInTheDocument();
 

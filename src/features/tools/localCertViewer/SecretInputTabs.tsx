@@ -10,12 +10,21 @@ interface SecretInputTabsProps {
   onTextSubmit: (content: string) => void;
 }
 
-export function SecretInputTabs({ disabled, loading, onFileSubmit, onTextSubmit }: SecretInputTabsProps) {
+export function SecretInputTabs({
+  disabled,
+  loading,
+  onFileSubmit,
+  onTextSubmit,
+}: SecretInputTabsProps) {
   return (
     <Tabs defaultValue="file" keepMounted>
       <Tabs.List>
-        <Tabs.Tab value="file" leftSection={<IconFileUpload size={16} />}>Upload file</Tabs.Tab>
-        <Tabs.Tab value="text" leftSection={<IconTextScan2 size={16} />}>Paste secret</Tabs.Tab>
+        <Tabs.Tab value="file" leftSection={<IconFileUpload size={16} />}>
+          Upload file
+        </Tabs.Tab>
+        <Tabs.Tab value="text" leftSection={<IconTextScan2 size={16} />}>
+          Paste secret
+        </Tabs.Tab>
       </Tabs.List>
       <Tabs.Panel value="file" pt="lg">
         <FileSecretInput disabled={disabled} onSubmit={onFileSubmit} />

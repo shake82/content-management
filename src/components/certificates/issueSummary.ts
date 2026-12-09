@@ -1,7 +1,12 @@
-export type IssueSummaryBySeverity = Partial<Record<IssueSeverity, {
-  count: number;
-  issueCountsByType: Record<string, number>;
-}>>;
+export type IssueSummaryBySeverity = Partial<
+  Record<
+    IssueSeverity,
+    {
+      count: number;
+      issueCountsByType: Record<string, number>;
+    }
+  >
+>;
 
 export const issueSeverityColors = {
   HIGH: 'red',
@@ -17,7 +22,9 @@ export function issueSeverityEntries<T>(summary: Partial<Record<IssueSeverity, T
   return Object.entries(summary) as [IssueSeverity, T][];
 }
 
-export function getHighestIssueSeverity(issues: readonly { severity: IssueSeverity }[]): IssueSeverity | undefined {
+export function getHighestIssueSeverity(
+  issues: readonly { severity: IssueSeverity }[],
+): IssueSeverity | undefined {
   let highest: IssueSeverity | undefined;
   for (const { severity } of issues) {
     if (!highest || severityRank[severity] > severityRank[highest]) highest = severity;
@@ -27,7 +34,7 @@ export function getHighestIssueSeverity(issues: readonly { severity: IssueSeveri
 
 export function mergeIssueSummary(target: IssueSummaryBySeverity, source: IssueSummaryBySeverity) {
   for (const [severity, summary] of issueSeverityEntries(source)) {
-    const counts = target[severity] ??= { count: 0, issueCountsByType: Object.create(null) };
+    const counts = (target[severity] ??= { count: 0, issueCountsByType: Object.create(null) });
     counts.count += summary.count;
     for (const [type, count] of Object.entries(summary.issueCountsByType)) {
       counts.issueCountsByType[type] = (counts.issueCountsByType[type] ?? 0) + count;

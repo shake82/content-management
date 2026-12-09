@@ -1,4 +1,7 @@
-import type { KeystoreCertificate, KeystoreIssue } from '../../components/certificates/certificateTypes';
+import type {
+  KeystoreCertificate,
+  KeystoreIssue,
+} from '../../components/certificates/certificateTypes';
 
 export interface CertificateVaultReference {
   catalogId: number;

@@ -16,7 +16,8 @@ export function StagingCertificateRequestBanner({
     <Alert color="blue" title="Pending certificate request">
       <Stack gap="sm">
         <Text size="sm">
-          There is a current pending certificate request. Upload a new certificate response to generate a key pair.
+          There is a current pending certificate request. Upload a new certificate response to
+          generate a key pair.
         </Text>
         <Group gap="xs">
           <Button

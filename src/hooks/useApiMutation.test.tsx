@@ -4,7 +4,10 @@ import { useApiMutation } from './useApiMutation';
 
 it('submits mutations, exposes success data, captures errors, and resets state', async () => {
   const success = { id: 'created' };
-  const request = vi.fn().mockResolvedValueOnce(success).mockRejectedValueOnce(new Error('Request failed'));
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(success)
+    .mockRejectedValueOnce(new Error('Request failed'));
   const { result } = renderHook(() => useApiMutation<string, typeof success>(request));
 
   await act(async () => {
@@ -30,9 +33,12 @@ it('submits mutations, exposes success data, captures errors, and resets state',
 
 it('ignores stale mutation results after reset', async () => {
   let resolveRequest: (value: string) => void = () => undefined;
-  const request = vi.fn(() => new Promise<string>((resolve) => {
-    resolveRequest = resolve;
-  }));
+  const request = vi.fn(
+    () =>
+      new Promise<string>((resolve) => {
+        resolveRequest = resolve;
+      }),
+  );
   const { result } = renderHook(() => useApiMutation<string, string>(request));
 
   void act(() => {

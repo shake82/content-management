@@ -2,9 +2,15 @@ import { Badge, Group, Stack, Text, Title } from '@mantine/core';
 import { useState } from 'react';
 import { CertificateDetailsModal } from '../../components/certificates/CertificateDetailsModal';
 import { CertificateTree } from '../../components/certificates/CertificateTree';
-import type { KeystoreCertificate, KeystoreKeyEntry } from '../../components/certificates/certificateTypes';
+import type {
+  KeystoreCertificate,
+  KeystoreKeyEntry,
+} from '../../components/certificates/certificateTypes';
 import { formatIssueType, issueSeverityColors } from '../../components/certificates/issueSummary';
-import { formatKeystoreDate, getExpiredDateStyle } from '../../components/certificates/keystoreDisplay';
+import {
+  formatKeystoreDate,
+  getExpiredDateStyle,
+} from '../../components/certificates/keystoreDisplay';
 import type { ClusterSecret } from './clusterCatalogTypes';
 
 export function ClusterSecretDetail({ secret }: { secret: ClusterSecret }) {
@@ -33,31 +39,50 @@ export function ClusterSecretDetail({ secret }: { secret: ClusterSecret }) {
   return (
     <section aria-labelledby="cluster-secret-heading">
       <Stack gap="md" pb="sm">
-        <Title id="cluster-secret-heading" order={2} size="h4">{secret.name}</Title>
+        <Title id="cluster-secret-heading" order={2} size="h4">
+          {secret.name}
+        </Title>
         <Group component="dl" gap="xl" my={0}>
           {metadata.map(({ label, value, style }) => (
             <div key={label}>
-              <Text component="dt" size="xs" fw={700} c="dimmed">{label}</Text>
-              <Text component="dd" size="sm" m={0} style={style}>{value}</Text>
+              <Text component="dt" size="xs" fw={700} c="dimmed">
+                {label}
+              </Text>
+              <Text component="dd" size="sm" m={0} style={style}>
+                {value}
+              </Text>
             </div>
           ))}
         </Group>
         <Stack gap={4}>
-          <Title order={3} size="h5">Certificate issues</Title>
-          {issues.length === 0 && <Text size="sm" c="dimmed">No issues reported</Text>}
+          <Title order={3} size="h5">
+            Certificate issues
+          </Title>
+          {issues.length === 0 && (
+            <Text size="sm" c="dimmed">
+              No issues reported
+            </Text>
+          )}
           {issues.map(({ severity, type }, index) => (
             <Group key={`${severity}-${type}-${index}`} gap="xs">
-              <Badge variant="light" color={issueSeverityColors[severity]}>{severity}</Badge>
+              <Badge variant="light" color={issueSeverityColors[severity]}>
+                {severity}
+              </Badge>
               <Text size="sm">{formatIssueType(type)}</Text>
             </Group>
           ))}
         </Stack>
         <Stack gap="xs">
-          <Title order={3} size="h5">Certificate chain</Title>
+          <Title order={3} size="h5">
+            Certificate chain
+          </Title>
           <CertificateTree entry={entry} onSelect={setSelectedCertificate} />
         </Stack>
       </Stack>
-      <CertificateDetailsModal certificate={selectedCertificate} onClose={() => setSelectedCertificate(null)} />
+      <CertificateDetailsModal
+        certificate={selectedCertificate}
+        onClose={() => setSelectedCertificate(null)}
+      />
     </section>
   );
 }

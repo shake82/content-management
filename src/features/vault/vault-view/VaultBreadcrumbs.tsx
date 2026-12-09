@@ -8,10 +8,13 @@ interface VaultBreadcrumbsProps {
 
 export function VaultBreadcrumbs({ path }: VaultBreadcrumbsProps) {
   const segments = path.split('/').filter(Boolean);
-  const crumbs = [{ label: 'Vault', path: '' }, ...segments.map((segment, index) => ({
-    label: segment,
-    path: segments.slice(0, index + 1).join('/'),
-  }))];
+  const crumbs = [
+    { label: 'Vault', path: '' },
+    ...segments.map((segment, index) => ({
+      label: segment,
+      path: segments.slice(0, index + 1).join('/'),
+    })),
+  ];
 
   return (
     <Breadcrumbs component="nav" separator="/" aria-label="Vault path">

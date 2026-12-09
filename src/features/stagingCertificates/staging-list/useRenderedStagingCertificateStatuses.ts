@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
   getStagingCertificateStatus,
   STAGING_CERTIFICATE_STATUS_CONCURRENCY,
@@ -13,8 +13,8 @@ export function useRenderedStagingCertificateStatuses(visibleKeys: string[]) {
   const [retryAttempt, setRetryAttempt] = useState(0);
   const statusesRef = useRef(statuses);
   const mountedRef = useRef(true);
-  // Depend on the key contents, not the array identity; callers often create a new array on each render.
-  const visibleKeySignature = useMemo(() => visibleKeys.join('\u001f'), [visibleKeys]);
+  // Drive status loading by the contents of the rendered page.
+  const visibleKeySignature = JSON.stringify(visibleKeys);
 
   useEffect(() => {
     statusesRef.current = statuses;
@@ -28,13 +28,13 @@ export function useRenderedStagingCertificateStatuses(visibleKeys: string[]) {
     };
   }, []);
 
-  useEffect(() => {
+  const loadVisibleStatuses = useEffectEvent(() => {
     const keysToLoad = visibleKeys.filter((key) => {
       const existing = statusesRef.current[key];
       return !existing || existing.status === 'idle';
     });
 
-    if (keysToLoad.length === 0) return undefined;
+    if (keysToLoad.length === 0) return;
 
     // Shared by the worker functions below so only three status requests are active at a time.
     let nextIndex = 0;
@@ -82,8 +82,10 @@ export function useRenderedStagingCertificateStatuses(visibleKeys: string[]) {
         () => runNext(),
       ),
     );
+  });
 
-    return undefined;
+  useEffect(() => {
+    loadVisibleStatuses();
   }, [retryAttempt, visibleKeySignature]);
 
   const retryStatus = useCallback((key: string) => {

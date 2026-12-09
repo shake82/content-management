@@ -17,66 +17,66 @@ const detailsFixture: KeystoreDetails = {
     type: 'JKS',
     keyEntries: [
       {
-      alias: 'cert1',
-      entryType: 'TRUST_CERT',
-      certificates: [
-        {
-          shortName: 'Cert1',
-          startDate: '2025-05-28T00:00:000Z',
-          endDate: '2027-05-28T00:00:000Z',
-          revocationDate: null,
-          version: 3,
-          subject: 'CN=ASDF,C=US',
-          issuer: 'CN=ASDF,C=US',
-          hexSerialNumber: '0x01',
-          fingerpring: '123456',
-        },
-      ],
-      expirationDate: '2027-05-28T00:00:000Z',
-      issues: [],
-      lastModifiedDate: '2025-05-28T00:00:000Z',
+        alias: 'cert1',
+        entryType: 'TRUST_CERT',
+        certificates: [
+          {
+            shortName: 'Cert1',
+            startDate: '2025-05-28T00:00:000Z',
+            endDate: '2027-05-28T00:00:000Z',
+            revocationDate: null,
+            version: 3,
+            subject: 'CN=ASDF,C=US',
+            issuer: 'CN=ASDF,C=US',
+            hexSerialNumber: '0x01',
+            fingerpring: '123456',
+          },
+        ],
+        expirationDate: '2027-05-28T00:00:000Z',
+        issues: [],
+        lastModifiedDate: '2025-05-28T00:00:000Z',
       },
       {
-      alias: 'kp1',
-      entryType: 'KEY_PAIR',
-      certificates: [
-        {
-          shortName: 'Root',
-          startDate: '2025-05-28T00:00:000Z',
-          endDate: '2000-01-28T00:00:000Z',
-          revocationDate: '2025-06-01T00:00:000Z',
-          version: 3,
-          subject: 'CN=ROOT,C=US',
-          issuer: 'CN=ROOT,C=US',
-          hexSerialNumber: '0x02',
-          fingerpring: 'root-fingerprint',
-        },
-        {
-          shortName: 'Leaf',
-          startDate: '2025-05-28T00:00:000Z',
-          endDate: '2026-01-28T00:00:000Z',
-          revocationDate: null,
-          version: 3,
-          subject: 'CN=LEAF,C=US',
-          issuer: 'CN=ROOT,C=US',
-          hexSerialNumber: '0x03',
-          fingerpring: 'leaf-fingerprint',
-        },
-      ],
-      expirationDate: '2026-01-28T00:00:000Z',
-      issues: [
-        { type: 'EXPIRING_CERTIFICATE', severity: 'MEDIUM' },
-        { type: 'EXPIRED_CERTIFICATE', severity: 'HIGH' },
-      ],
-      lastModifiedDate: '2025-05-28T00:00:000Z',
+        alias: 'kp1',
+        entryType: 'KEY_PAIR',
+        certificates: [
+          {
+            shortName: 'Root',
+            startDate: '2025-05-28T00:00:000Z',
+            endDate: '2000-01-28T00:00:000Z',
+            revocationDate: '2025-06-01T00:00:000Z',
+            version: 3,
+            subject: 'CN=ROOT,C=US',
+            issuer: 'CN=ROOT,C=US',
+            hexSerialNumber: '0x02',
+            fingerpring: 'root-fingerprint',
+          },
+          {
+            shortName: 'Leaf',
+            startDate: '2025-05-28T00:00:000Z',
+            endDate: '2026-01-28T00:00:000Z',
+            revocationDate: null,
+            version: 3,
+            subject: 'CN=LEAF,C=US',
+            issuer: 'CN=ROOT,C=US',
+            hexSerialNumber: '0x03',
+            fingerpring: 'leaf-fingerprint',
+          },
+        ],
+        expirationDate: '2026-01-28T00:00:000Z',
+        issues: [
+          { type: 'EXPIRING_CERTIFICATE', severity: 'MEDIUM' },
+          { type: 'EXPIRED_CERTIFICATE', severity: 'HIGH' },
+        ],
+        lastModifiedDate: '2025-05-28T00:00:000Z',
       },
       {
-      alias: 'cert-warning',
-      entryType: 'TRUST_CERT',
-      certificates: null,
-      expirationDate: '2027-01-28T00:00:000Z',
-      issues: [{ type: 'EXPIRING_CERTIFICATE', severity: 'MEDIUM' }],
-      lastModifiedDate: '2025-05-28T00:00:000Z',
+        alias: 'cert-warning',
+        entryType: 'TRUST_CERT',
+        certificates: null,
+        expirationDate: '2027-01-28T00:00:000Z',
+        issues: [{ type: 'EXPIRING_CERTIFICATE', severity: 'MEDIUM' }],
+        lastModifiedDate: '2025-05-28T00:00:000Z',
       },
     ],
   },
@@ -95,11 +95,13 @@ const comparisonFixture: KeystoreComparison = {
       sourceKeyEntry: detailsFixture.secretMetadata.keyEntries[0]!,
       targetKeyEntry: {
         ...detailsFixture.secretMetadata.keyEntries[0]!,
-        certificates: [{
-          ...detailsFixture.secretMetadata.keyEntries[0]!.certificates![0]!,
-          shortName: 'Historical Cert1',
-          fingerpring: 'historical-fingerprint',
-        }],
+        certificates: [
+          {
+            ...detailsFixture.secretMetadata.keyEntries[0]!.certificates![0]!,
+            shortName: 'Historical Cert1',
+            fingerpring: 'historical-fingerprint',
+          },
+        ],
         issues: [{ type: 'EXPIRING_CERTIFICATE', severity: 'HIGH' }],
       },
     },
@@ -109,22 +111,26 @@ const comparisonFixture: KeystoreComparison = {
       sourceKeyEntry: {
         ...detailsFixture.secretMetadata.keyEntries[0]!,
         alias: 'unchanged-entry',
-        certificates: [{
-          ...detailsFixture.secretMetadata.keyEntries[0]!.certificates![0]!,
-          shortName: 'Stable Certificate',
-          subject: 'CN=STABLE,C=US',
-          hexSerialNumber: '0x99',
-        }],
+        certificates: [
+          {
+            ...detailsFixture.secretMetadata.keyEntries[0]!.certificates![0]!,
+            shortName: 'Stable Certificate',
+            subject: 'CN=STABLE,C=US',
+            hexSerialNumber: '0x99',
+          },
+        ],
       },
       targetKeyEntry: {
         ...detailsFixture.secretMetadata.keyEntries[0]!,
         alias: 'unchanged-entry',
-        certificates: [{
-          ...detailsFixture.secretMetadata.keyEntries[0]!.certificates![0]!,
-          shortName: 'Stable Certificate',
-          subject: 'CN=STABLE,C=US',
-          hexSerialNumber: '0x99',
-        }],
+        certificates: [
+          {
+            ...detailsFixture.secretMetadata.keyEntries[0]!.certificates![0]!,
+            shortName: 'Stable Certificate',
+            subject: 'CN=STABLE,C=US',
+            hexSerialNumber: '0x99',
+          },
+        ],
       },
     },
   ],
@@ -132,23 +138,31 @@ const comparisonFixture: KeystoreComparison = {
 
 beforeEach(() => {
   vi.mocked(useKeystoreDetails).mockReturnValue({
-    status: 'success', data: detailsFixture, refetch: vi.fn(),
+    status: 'success',
+    data: detailsFixture,
+    refetch: vi.fn(),
   });
   vi.mocked(useKeystoreComparison).mockReturnValue({
-    status: 'success', data: comparisonFixture, refetch: vi.fn(),
+    status: 'success',
+    data: comparisonFixture,
+    refetch: vi.fn(),
   });
 });
 
 it('renders the detail title and effective-path breadcrumbs', () => {
   renderApp(
-    <Routes><Route path="/vault/keystore" element={<KeystoreDetailsPage />} /></Routes>,
+    <Routes>
+      <Route path="/vault/keystore" element={<KeystoreDetailsPage />} />
+    </Routes>,
     { route: '/vault/keystore?engine=engine-a&path=apps%2Fprod%2Fpayments&prop=store' },
   );
 
   const heading = screen.getByRole('heading', { name: 'Keystore Details' });
   const breadcrumbs = screen.getByRole('navigation', { name: 'Keystore path' });
   expect(heading).toBeInTheDocument();
-  expect(heading.compareDocumentPosition(breadcrumbs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(
+    heading.compareDocumentPosition(breadcrumbs) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
   expect(useKeystoreDetails).toHaveBeenCalledWith({
     engine: 'engine-a',
     path: 'apps/prod/payments',
@@ -157,14 +171,22 @@ it('renders the detail title and effective-path breadcrumbs', () => {
   expect(breadcrumbs).toHaveTextContent('Vault View/engine-a/apps/prod/payments/store');
   expect(screen.getByRole('link', { name: 'Vault View' })).toHaveAttribute('href', '/vault');
   expect(screen.getByRole('link', { name: 'engine-a' })).toHaveAttribute('href', '/vault/engine-a');
-  expect(screen.getByRole('link', { name: 'apps' })).toHaveAttribute('href', '/vault/engine-a/apps');
-  expect(screen.getByRole('link', { name: 'payments' })).toHaveAttribute('href', '/vault/engine-a/apps/prod/payments');
+  expect(screen.getByRole('link', { name: 'apps' })).toHaveAttribute(
+    'href',
+    '/vault/engine-a/apps',
+  );
+  expect(screen.getByRole('link', { name: 'payments' })).toHaveAttribute(
+    'href',
+    '/vault/engine-a/apps/prod/payments',
+  );
   expect(screen.getByText('store')).toHaveAttribute('aria-current', 'page');
 });
 
 it('shows the highest issue severity and lists each issue on a separate tooltip line', async () => {
   renderApp(
-    <Routes><Route path="/vault/keystore" element={<KeystoreDetailsPage />} /></Routes>,
+    <Routes>
+      <Route path="/vault/keystore" element={<KeystoreDetailsPage />} />
+    </Routes>,
     { route: '/vault/keystore?engine=engine-a&path=apps%2Fprod%2Fpayments&prop=store' },
   );
 
@@ -178,8 +200,14 @@ it('shows the highest issue severity and lists each issue on a separate tooltip 
   expect(screen.getByText('cert1')).toBeInTheDocument();
   expect(screen.getByText('kp1')).toBeInTheDocument();
 
-  expect(screen.getByText('HIGH').closest('[data-severity]')).toHaveAttribute('data-severity', 'HIGH');
-  expect(screen.getByText('MEDIUM').closest('[data-severity]')).toHaveAttribute('data-severity', 'MEDIUM');
+  expect(screen.getByText('HIGH').closest('[data-severity]')).toHaveAttribute(
+    'data-severity',
+    'HIGH',
+  );
+  expect(screen.getByText('MEDIUM').closest('[data-severity]')).toHaveAttribute(
+    'data-severity',
+    'MEDIUM',
+  );
   await userEvent.hover(screen.getByText('HIGH'));
   expect(await screen.findByText('MEDIUM: Expiring Certificate')).toBeInTheDocument();
   expect(await screen.findByText('HIGH: Expired Certificate')).toBeInTheDocument();
@@ -187,7 +215,9 @@ it('shows the highest issue severity and lists each issue on a separate tooltip 
 
 it('searches key entries by certificate name, serial number, and subject', async () => {
   renderApp(
-    <Routes><Route path="/vault/keystore" element={<KeystoreDetailsPage />} /></Routes>,
+    <Routes>
+      <Route path="/vault/keystore" element={<KeystoreDetailsPage />} />
+    </Routes>,
     { route: '/vault/keystore?engine=engine-a&path=apps%2Fprod%2Fpayments&prop=store' },
   );
 
@@ -213,7 +243,9 @@ it('searches key entries by certificate name, serial number, and subject', async
 
 it('filters key entries by issue presence and high severity', async () => {
   renderApp(
-    <Routes><Route path="/vault/keystore" element={<KeystoreDetailsPage />} /></Routes>,
+    <Routes>
+      <Route path="/vault/keystore" element={<KeystoreDetailsPage />} />
+    </Routes>,
     { route: '/vault/keystore?engine=engine-a&path=apps%2Fprod%2Fpayments&prop=store' },
   );
 
@@ -235,7 +267,9 @@ it('filters key entries by issue presence and high severity', async () => {
 
 it('keeps multiple entries expanded and opens certificate details', async () => {
   renderApp(
-    <Routes><Route path="/vault/keystore" element={<KeystoreDetailsPage />} /></Routes>,
+    <Routes>
+      <Route path="/vault/keystore" element={<KeystoreDetailsPage />} />
+    </Routes>,
     { route: '/vault/keystore?engine=engine-a&path=apps%2Fprod%2Fpayments&prop=store' },
   );
 
@@ -259,7 +293,9 @@ it('keeps multiple entries expanded and opens certificate details', async () => 
 
 it('selects a historical version and renders side-by-side comparison trees', async () => {
   renderApp(
-    <Routes><Route path="/vault/keystore" element={<KeystoreDetailsPage />} /></Routes>,
+    <Routes>
+      <Route path="/vault/keystore" element={<KeystoreDetailsPage />} />
+    </Routes>,
     { route: '/vault/keystore?engine=engine-a&path=apps%2Fprod%2Fpayments&prop=store' },
   );
 
@@ -294,7 +330,9 @@ it('selects a historical version and renders side-by-side comparison trees', asy
 
 it('searches and filters comparisons and returns to keystore details', async () => {
   renderApp(
-    <Routes><Route path="/vault/keystore" element={<KeystoreDetailsPage />} /></Routes>,
+    <Routes>
+      <Route path="/vault/keystore" element={<KeystoreDetailsPage />} />
+    </Routes>,
     { route: '/vault/keystore?engine=engine-a&path=apps%2Fprod%2Fpayments&prop=store' },
   );
 

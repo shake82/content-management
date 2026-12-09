@@ -1,6 +1,13 @@
 import { Alert, Button, Group, Stack, Text } from '@mantine/core';
 import { IconFileUpload, IconUpload } from '@tabler/icons-react';
-import { type ChangeEvent, type DragEvent, type KeyboardEvent, type MouseEvent, useRef, useState } from 'react';
+import {
+  type ChangeEvent,
+  type DragEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  useRef,
+  useState,
+} from 'react';
 
 interface FileSecretInputProps {
   disabled?: boolean;
@@ -55,7 +62,9 @@ export function FileSecretInput({ disabled = false, onSubmit }: FileSecretInputP
       >
         <IconFileUpload size={34} aria-hidden />
         <Text fw={600}>Drop a certificate or secret file here</Text>
-        <Text size="sm" c="dimmed">The file is sent only when selected.</Text>
+        <Text size="sm" c="dimmed">
+          The file is sent only when selected.
+        </Text>
         <Button
           component="span"
           variant="light"
@@ -70,11 +79,26 @@ export function FileSecretInput({ disabled = false, onSubmit }: FileSecretInputP
           type="file"
           aria-label="Choose certificate or secret file"
           disabled={disabled}
-          onChange={(event: ChangeEvent<HTMLInputElement>) => void readFile(event.target.files?.[0])}
+          onChange={(event: ChangeEvent<HTMLInputElement>) =>
+            void readFile(event.target.files?.[0])
+          }
         />
       </div>
-      {fileName && !error && <Group gap="xs"><Text size="sm" c="dimmed">Selected:</Text><Text size="sm" fw={600}>{fileName}</Text></Group>}
-      {error && <Alert color="red" title="Unable to use file">{error}</Alert>}
+      {fileName && !error && (
+        <Group gap="xs">
+          <Text size="sm" c="dimmed">
+            Selected:
+          </Text>
+          <Text size="sm" fw={600}>
+            {fileName}
+          </Text>
+        </Group>
+      )}
+      {error && (
+        <Alert color="red" title="Unable to use file">
+          {error}
+        </Alert>
+      )}
     </Stack>
   );
 }

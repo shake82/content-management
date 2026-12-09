@@ -5,10 +5,15 @@ import { IssueSummaryBadges } from './IssueSummaryBadges';
 
 it('shows issue counts and reveals the breakdown on keyboard focus', async () => {
   const user = userEvent.setup();
-  renderApp(<IssueSummaryBadges appearance="table" summary={{
-    HIGH: { count: 3, issueCountsByType: { EXPIRED_CERTIFICATE: 2, REVOKED_CERTIFICATE: 1 } },
-    LOW: { count: 1, issueCountsByType: { EXPIRING_SOON: 1 } },
-  }} />);
+  renderApp(
+    <IssueSummaryBadges
+      appearance="table"
+      summary={{
+        HIGH: { count: 3, issueCountsByType: { EXPIRED_CERTIFICATE: 2, REVOKED_CERTIFICATE: 1 } },
+        LOW: { count: 1, issueCountsByType: { EXPIRING_SOON: 1 } },
+      }}
+    />,
+  );
 
   expect(screen.getByText('1 low')).toBeInTheDocument();
   await user.tab();

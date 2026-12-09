@@ -64,9 +64,17 @@ export function GenerateKeyStoreModal({
     >
       <form onSubmit={(event) => void submit(event)}>
         <Stack gap="md">
-          {validationError && <Alert color="red" title="Missing parent chain">{validationError}</Alert>}
+          {validationError && (
+            <Alert color="red" title="Missing parent chain">
+              {validationError}
+            </Alert>
+          )}
           {generator.status === 'error' && (
-            <Alert icon={<IconAlertTriangle size={18} />} color="red" title="Unable to generate keystore">
+            <Alert
+              icon={<IconAlertTriangle size={18} />}
+              color="red"
+              title="Unable to generate keystore"
+            >
               {generator.error?.message ?? 'An unexpected error occurred.'}
             </Alert>
           )}
@@ -84,7 +92,9 @@ export function GenerateKeyStoreModal({
             </Text>
           )}
           <Group justify="flex-end">
-            <Button type="button" variant="subtle" onClick={close} disabled={loading}>Cancel</Button>
+            <Button type="button" variant="subtle" onClick={close} disabled={loading}>
+              Cancel
+            </Button>
             <Button type="submit" leftSection={<IconKey size={16} />} loading={loading}>
               Generate
             </Button>

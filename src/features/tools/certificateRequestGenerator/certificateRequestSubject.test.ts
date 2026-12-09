@@ -18,15 +18,24 @@ it('formats, stably orders, serializes, validates, and parses certificate reques
   ];
 
   expect(DEFAULT_SUBJECTS.map(formatSubjectEntry)).toEqual([
-    'OU=Devices', 'OU=USCIS', 'OU=Department of Homeland Security', 'O=U.S. Government', 'C=US',
+    'OU=Devices',
+    'OU=USCIS',
+    'OU=Department of Homeland Security',
+    'O=U.S. Government',
+    'C=US',
   ]);
   expect(sortSubjectEntries(entries).map(formatSubjectEntry)).toEqual([
-    'CN=service.example.gov', 'OU=First', 'OU=Second', 'O=Agency', 'C=US',
+    'CN=service.example.gov',
+    'OU=First',
+    'OU=Second',
+    'O=Agency',
+    'C=US',
   ]);
   expect(serializeSubject(entries)).toBe('CN=service.example.gov,OU=First,OU=Second,O=Agency,C=US');
   expect(hasCommonName(entries)).toBe(true);
   expect(hasCommonName(DEFAULT_SUBJECTS)).toBe(false);
   expect(parseAlternateSubjects(' api.example.gov\n\n www.example.gov \r\n')).toEqual([
-    'api.example.gov', 'www.example.gov',
+    'api.example.gov',
+    'www.example.gov',
   ]);
 });

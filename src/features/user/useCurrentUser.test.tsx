@@ -8,7 +8,9 @@ vi.mock('../../api/userApi', () => ({ getCurrentUser: vi.fn() }));
 
 it('cycles from the called state to a successful current-user response', async () => {
   vi.mocked(getCurrentUser).mockResolvedValue({
-    name: 'Taylor Morgan', email: 'taylor@example.com', permissions: { 'vault.view': true },
+    name: 'Taylor Morgan',
+    email: 'taylor@example.com',
+    permissions: { 'vault.view': true },
   });
   const { result } = renderHook(() => useCurrentUser(), { wrapper: CurrentUserProvider });
 

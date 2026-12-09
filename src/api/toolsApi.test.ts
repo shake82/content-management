@@ -16,7 +16,9 @@ beforeEach(() => {
 });
 
 it('posts secret files as multipart form data and normalizes missing response collections', async () => {
-  vi.mocked(postFormData).mockResolvedValueOnce(parsedSecretFixture).mockResolvedValueOnce({ type: 'PEM' });
+  vi.mocked(postFormData)
+    .mockResolvedValueOnce(parsedSecretFixture)
+    .mockResolvedValueOnce({ type: 'PEM' });
   const file = new File(['encoded-content'], 'store.jks');
 
   expect(await parseSecret({ file, sourceType: 'file' })).toEqual(parsedSecretFixture);
@@ -25,7 +27,9 @@ it('posts secret files as multipart form data and normalizes missing response co
   });
   expect((vi.mocked(postFormData).mock.calls[0]?.[1] as FormData).get('file')).toBe(file);
   expect(await parseSecret({ content: 'pem', sourceType: 'text' })).toEqual({
-    type: 'PEM', issueSeveritySummary: {}, keyEntries: [],
+    type: 'PEM',
+    issueSeveritySummary: {},
+    keyEntries: [],
   });
   const textFile = (vi.mocked(postFormData).mock.calls[1]?.[1] as FormData).get('file') as File;
   expect(textFile.name).toBe('secret.txt');
@@ -33,7 +37,10 @@ it('posts secret files as multipart form data and normalizes missing response co
 });
 
 it('posts normalized certificate request data to the generator endpoint', async () => {
-  const request = { subject: 'CN=service.example.gov,C=US', alternateSubjects: ['api.example.gov'] };
+  const request = {
+    subject: 'CN=service.example.gov,C=US',
+    alternateSubjects: ['api.example.gov'],
+  };
   const response = { privateKey: 'FAKE-PRIVATE-PEM', certificateRequest: 'FAKE-CSR-PEM' };
   vi.mocked(postJson).mockResolvedValue(response);
 

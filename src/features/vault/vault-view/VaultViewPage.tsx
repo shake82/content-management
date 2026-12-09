@@ -20,7 +20,7 @@ export function VaultViewPage() {
   const path = routePath.replace(/^\/+|\/+$/g, '');
   const [filter, setFilter] = useState('');
   const [canAutoOpenRootFolder, setCanAutoOpenRootFolder] = useState(!path);
-  const tree = useMemo(() => data ? buildVaultTree(data) : undefined, [data]);
+  const tree = useMemo(() => (data ? buildVaultTree(data) : undefined), [data]);
 
   useEffect(() => {
     setFilter('');
@@ -38,7 +38,8 @@ export function VaultViewPage() {
   };
 
   if (status === 'idle' || status === 'loading') return <StatusView kind="loading" />;
-  if (status === 'error') return <StatusView kind="error" message={error?.message} onRetry={refetch} />;
+  if (status === 'error')
+    return <StatusView kind="error" message={error?.message} onRetry={refetch} />;
   if (!tree) return <StatusView kind="empty" message="The vault catalog is empty." />;
 
   const node = getNodeByPath(tree, path);
@@ -46,7 +47,8 @@ export function VaultViewPage() {
 
   if (canAutoOpenRootFolder && !path && node.items.length === 0) {
     const children = Object.values(node.children);
-    if (children.length === 1) return <Navigate to={vaultPathRoute(children[0].fullPath)} replace />;
+    if (children.length === 1)
+      return <Navigate to={vaultPathRoute(children[0].fullPath)} replace />;
   }
 
   const folders = getVisibleFolders(node, filter);
@@ -54,7 +56,9 @@ export function VaultViewPage() {
     const query = filter.trim().toLocaleLowerCase();
     if (!query) return true;
     return [item.catalogId, item.property, item.type, item.secretEngine]
-      .join(' ').toLocaleLowerCase().includes(query);
+      .join(' ')
+      .toLocaleLowerCase()
+      .includes(query);
   });
 
   const noMatches = folders.length === 0 && filteredItems.length === 0;
@@ -63,8 +67,12 @@ export function VaultViewPage() {
       <Group justify="space-between" align="flex-end" mb="lg" className="page-heading">
         <div>
           <Text className="page-eyebrow">Certificate inventory</Text>
-          <Title order={1} size="h2">Vault View</Title>
-          <Text c="dimmed" size="sm" mt={4}>Browse key stores and certificate health by secret path.</Text>
+          <Title order={1} size="h2">
+            Vault View
+          </Title>
+          <Text c="dimmed" size="sm" mt={4}>
+            Browse key stores and certificate health by secret path.
+          </Text>
         </div>
         <CatalogFilter label="Filter folders and records" value={filter} onChange={setFilter} />
       </Group>
@@ -80,8 +88,12 @@ export function VaultViewPage() {
         {folders.length > 0 && (
           <section aria-labelledby="folder-heading">
             <Group justify="space-between" mb="xs">
-              <Title id="folder-heading" order={2} size="h4">Folders</Title>
-              <Text size="sm" c="dimmed">{folders.length} visible</Text>
+              <Title id="folder-heading" order={2} size="h4">
+                Folders
+              </Title>
+              <Text size="sm" c="dimmed">
+                {folders.length} visible
+              </Text>
             </Group>
             <Divider />
             <VaultTable folders={folders} onOpen={openFolder} />
@@ -91,14 +103,20 @@ export function VaultViewPage() {
         {filteredItems.length > 0 && (
           <section aria-labelledby="record-heading">
             <Group justify="space-between" mb="xs">
-              <Title id="record-heading" order={2} size="h4">Key store records</Title>
-              <Text size="sm" c="dimmed">{filteredItems.length} visible</Text>
+              <Title id="record-heading" order={2} size="h4">
+                Key store records
+              </Title>
+              <Text size="sm" c="dimmed">
+                {filteredItems.length} visible
+              </Text>
             </Group>
             <Divider />
             <VaultItemsTable items={filteredItems} />
           </section>
         )}
-        {filter && noMatches && <StatusView kind="empty" message={`No results match “${filter}”.`} />}
+        {filter && noMatches && (
+          <StatusView kind="empty" message={`No results match “${filter}”.`} />
+        )}
       </Stack>
     </Box>
   );

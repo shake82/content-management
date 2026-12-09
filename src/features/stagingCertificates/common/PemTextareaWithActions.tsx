@@ -24,7 +24,9 @@ export function PemTextareaWithActions({
   const pasteFromClipboard = async () => {
     setError(undefined);
     if (!navigator.clipboard?.readText) {
-      setError('Clipboard access is not available in this browser. You can paste into the field directly.');
+      setError(
+        'Clipboard access is not available in this browser. You can paste into the field directly.',
+      );
       return;
     }
 
@@ -55,7 +57,9 @@ export function PemTextareaWithActions({
   return (
     <div>
       <Group gap={4} wrap="nowrap" mb={4}>
-        <Input.Label htmlFor={inputId} required={required}>{label}</Input.Label>
+        <Input.Label htmlFor={inputId} required={required}>
+          {label}
+        </Input.Label>
         <Tooltip label={`Paste ${label.toLocaleLowerCase()} from clipboard`}>
           <ActionIcon
             variant="subtle"
@@ -96,7 +100,11 @@ export function PemTextareaWithActions({
         onChange={(event) => void readSelectedFile(event)}
         disabled={disabled}
       />
-      {error && <Alert color="orange" title="Unable to load content" mt="xs">{error}</Alert>}
+      {error && (
+        <Alert color="orange" title="Unable to load content" mt="xs">
+          {error}
+        </Alert>
+      )}
     </div>
   );
 }

@@ -8,7 +8,9 @@ vi.mock('../../../api/toolsApi', () => ({ generateCertificateRequest: vi.fn() })
 it('handles generation success, failure, and reset', async () => {
   const request = { subject: 'CN=service.example.gov', alternateSubjects: [] };
   const response = { privateKey: 'FAKE-KEY', certificateRequest: 'FAKE-CSR' };
-  vi.mocked(generateCertificateRequest).mockResolvedValueOnce(response).mockRejectedValueOnce(new Error('Generation failed'));
+  vi.mocked(generateCertificateRequest)
+    .mockResolvedValueOnce(response)
+    .mockRejectedValueOnce(new Error('Generation failed'));
   const { result } = renderHook(() => useGenerateCertificateRequest());
 
   await act(() => result.current.generateCertificateRequest(request));

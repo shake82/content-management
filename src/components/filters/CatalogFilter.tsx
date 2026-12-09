@@ -13,13 +13,20 @@ export function CatalogFilter({ label, value, onChange }: CatalogFilterProps) {
       aria-label={label}
       placeholder="Filter this level"
       leftSection={<IconSearch size={17} />}
-      rightSection={value ? (
-        <Tooltip label="Clear filter">
-          <ActionIcon variant="subtle" color="gray" aria-label="Clear filter" onClick={() => onChange('')}>
-            <IconX size={16} />
-          </ActionIcon>
-        </Tooltip>
-      ) : undefined}
+      rightSection={
+        value ? (
+          <Tooltip label="Clear filter">
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              aria-label="Clear filter"
+              onClick={() => onChange('')}
+            >
+              <IconX size={16} />
+            </ActionIcon>
+          </Tooltip>
+        ) : undefined
+      }
       value={value}
       onChange={(event) => onChange(event.currentTarget.value)}
       className="catalog-filter"

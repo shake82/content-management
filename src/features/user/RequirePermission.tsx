@@ -17,7 +17,13 @@ export function RequirePermission({ children, permission }: RequirePermissionPro
   }
 
   if (status === 'error' || !data) {
-    return <StatusView kind="error" message={error?.message ?? 'User permissions are unavailable.'} onRetry={refetch} />;
+    return (
+      <StatusView
+        kind="error"
+        message={error?.message ?? 'User permissions are unavailable.'}
+        onRetry={refetch}
+      />
+    );
   }
 
   if (data.permissions[permission] !== true) {

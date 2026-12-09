@@ -7,7 +7,9 @@ import { useParseSecret } from './useParseSecret';
 vi.mock('../../../api/toolsApi', () => ({ parseSecret: vi.fn() }));
 
 it('handles successful parsing, failures, and reset', async () => {
-  vi.mocked(parseSecret).mockResolvedValueOnce(parsedSecretFixture).mockRejectedValueOnce(new Error('Invalid secret'));
+  vi.mocked(parseSecret)
+    .mockResolvedValueOnce(parsedSecretFixture)
+    .mockRejectedValueOnce(new Error('Invalid secret'));
   const { result } = renderHook(() => useParseSecret());
 
   await act(() => result.current.parseSecret({ content: 'pem', sourceType: 'text' }));

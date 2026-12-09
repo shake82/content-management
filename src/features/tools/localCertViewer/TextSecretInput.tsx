@@ -1,4 +1,14 @@
-import { ActionIcon, Alert, Button, Group, Input, Stack, Text, Textarea, Tooltip } from '@mantine/core';
+import {
+  ActionIcon,
+  Alert,
+  Button,
+  Group,
+  Input,
+  Stack,
+  Text,
+  Textarea,
+  Tooltip,
+} from '@mantine/core';
 import { IconClipboard, IconSearch } from '@tabler/icons-react';
 import { useId, useState } from 'react';
 
@@ -8,7 +18,11 @@ interface TextSecretInputProps {
   onSubmit: (content: string) => void;
 }
 
-export function TextSecretInput({ disabled = false, loading = false, onSubmit }: TextSecretInputProps) {
+export function TextSecretInput({
+  disabled = false,
+  loading = false,
+  onSubmit,
+}: TextSecretInputProps) {
   const inputId = useId();
   const [value, setValue] = useState('');
   const [clipboardError, setClipboardError] = useState<string>();
@@ -16,7 +30,9 @@ export function TextSecretInput({ disabled = false, loading = false, onSubmit }:
   const pasteFromClipboard = async () => {
     setClipboardError(undefined);
     if (!navigator.clipboard?.readText) {
-      setClipboardError('Clipboard access is not available in this browser. You can paste into the field directly.');
+      setClipboardError(
+        'Clipboard access is not available in this browser. You can paste into the field directly.',
+      );
       return;
     }
 
@@ -54,7 +70,11 @@ export function TextSecretInput({ disabled = false, loading = false, onSubmit }:
           disabled={disabled}
         />
       </div>
-      {clipboardError && <Alert color="orange" title="Clipboard unavailable">{clipboardError}</Alert>}
+      {clipboardError && (
+        <Alert color="orange" title="Clipboard unavailable">
+          {clipboardError}
+        </Alert>
+      )}
       <Group justify="flex-end" align="center">
         <Button
           leftSection={<IconSearch size={16} />}
@@ -65,7 +85,9 @@ export function TextSecretInput({ disabled = false, loading = false, onSubmit }:
           Parse secret
         </Button>
       </Group>
-      <Text size="xs" c="dimmed">Secret content is not stored in this browser or server.</Text>
+      <Text size="xs" c="dimmed">
+        Secret content is not stored in this browser or server.
+      </Text>
     </Stack>
   );
 }

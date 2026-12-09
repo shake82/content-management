@@ -13,7 +13,10 @@ export function parseKeystoreDate(value: string | null) {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-export function getCertificateStatuses(certificate: KeystoreCertificate, now = new Date()): CertificateStatus[] {
+export function getCertificateStatuses(
+  certificate: KeystoreCertificate,
+  now = new Date(),
+): CertificateStatus[] {
   const statuses: CertificateStatus[] = [];
   const startDate = parseKeystoreDate(certificate.startDate);
   const endDate = parseKeystoreDate(certificate.endDate);
