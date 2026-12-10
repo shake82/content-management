@@ -53,11 +53,14 @@ input {
   border-bottom: 1px solid var(--sb-header-border);
 }
 
+.app-brand-link {
+  flex-shrink: 0;
+}
+
 .app-brand-icon {
   display: block;
   width: 108px;
   height: 36px;
-  flex: 0 0 108px;
   object-fit: contain;
 }
 
@@ -509,7 +512,6 @@ section {
 @media (max-width: 30em) {
   .app-brand-icon {
     width: 92px;
-    flex-basis: 92px;
   }
 
   .app-header .mantine-ThemeIcon-root,

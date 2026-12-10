@@ -16,9 +16,11 @@ export function useRenderedStagingCertificateStatuses(visibleKeys: string[]) {
   // Drive status loading by the contents of the rendered page.
   const visibleKeySignature = JSON.stringify(visibleKeys);
 
-  useEffect(() => {
-    statusesRef.current = statuses;
-  }, [statuses]);
+  const updateStatus = useCallback((key: string, status: StagingCertificateStatusLoadState) => {
+    const next = { ...statusesRef.current, [key]: status };
+    statusesRef.current = next;
+    setStatuses(next);
+  }, []);
 
   useEffect(() => {
     // React development mode can mount, clean up, and remount effects; reset before starting workers.
@@ -29,7 +31,7 @@ export function useRenderedStagingCertificateStatuses(visibleKeys: string[]) {
   }, []);
 
   const loadVisibleStatuses = useEffectEvent(() => {
-    const keysToLoad = visibleKeys.filter((key) => {
+    const keysToLoad = [...new Set(visibleKeys)].filter((key) => {
       const existing = statusesRef.current[key];
       return !existing || existing.status === 'idle';
     });
@@ -39,13 +41,13 @@ export function useRenderedStagingCertificateStatuses(visibleKeys: string[]) {
     // Shared by the worker functions below so only three status requests are active at a time.
     let nextIndex = 0;
 
-    setStatuses((current) => {
-      const next = { ...current };
-      keysToLoad.forEach((key) => {
-        next[key] = { status: 'loading' };
-      });
-      return next;
+    // Claim the keys before launching workers so effect replay sees them as loading.
+    const next = { ...statusesRef.current };
+    keysToLoad.forEach((key) => {
+      next[key] = { status: 'loading' };
     });
+    statusesRef.current = next;
+    setStatuses(next);
 
     // Each worker publishes its own result immediately, then pulls another key from the queue.
     async function runNext(): Promise<void> {
@@ -56,20 +58,14 @@ export function useRenderedStagingCertificateStatuses(visibleKeys: string[]) {
       try {
         const status = await getStagingCertificateStatus(key);
         if (mountedRef.current) {
-          setStatuses((current) => ({
-            ...current,
-            [key]: { status: 'success', data: status },
-          }));
+          updateStatus(key, { status: 'success', data: status });
         }
       } catch (reason: unknown) {
         if (mountedRef.current) {
-          setStatuses((current) => ({
-            ...current,
-            [key]: {
-              status: 'error',
-              error: reason instanceof Error ? reason : new Error('Unexpected API error'),
-            },
-          }));
+          updateStatus(key, {
+            status: 'error',
+            error: reason instanceof Error ? reason : new Error('Unexpected API error'),
+          });
         }
       }
 
@@ -88,14 +84,14 @@ export function useRenderedStagingCertificateStatuses(visibleKeys: string[]) {
     loadVisibleStatuses();
   }, [retryAttempt, visibleKeySignature]);
 
-  const retryStatus = useCallback((key: string) => {
-    setStatuses((current) => ({
-      ...current,
-      [key]: { status: 'idle' } satisfies StagingCertificateStatusLoadState,
-    }));
-    // Bump a separate trigger because mutating the status cache alone should not be an effect dependency.
-    setRetryAttempt((attempt) => attempt + 1);
-  }, []);
+  const retryStatus = useCallback(
+    (key: string) => {
+      if (statusesRef.current[key]?.status === 'loading') return;
+      updateStatus(key, { status: 'idle' });
+      setRetryAttempt((attempt) => attempt + 1);
+    },
+    [updateStatus],
+  );
 
   return { statuses, retryStatus };
 }

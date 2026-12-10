@@ -36,10 +36,13 @@ it('streams visible row statuses as each request resolves and retries idle rows'
     .mockReturnValueOnce(second.promise)
     .mockResolvedValueOnce({ ...validStatus, hasPendingCertRequest: true });
 
-  const { result } = renderHook(() => useRenderedStagingCertificateStatuses(['alpha', 'bravo']));
+  const { result } = renderHook(() => useRenderedStagingCertificateStatuses(['alpha', 'bravo']), {
+    reactStrictMode: true,
+  });
 
   await waitFor(() => expect(result.current.statuses.alpha?.status).toBe('loading'));
   expect(result.current.statuses.bravo?.status).toBe('loading');
+  expect(getStagingCertificateStatus).toHaveBeenCalledTimes(2);
 
   await act(async () => {
     first.resolve({ ...validStatus, issues: [{ severity: 'HIGH', type: 'EXPIRED_CERTIFICATE' }] });

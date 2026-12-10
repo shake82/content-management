@@ -69,12 +69,13 @@ it('renders Certificate View at its header navigation route', async () => {
   expect(screen.getByText('Payments leaf certificate')).toBeInTheDocument();
 });
 
-it('renders Local Cert Viewer at its tools route', async () => {
+it('renders Local Cert Viewer at its tools route and returns home via the logo', async () => {
   vi.mocked(getCurrentUser).mockResolvedValue({
     name: 'Maya Chen',
     email: 'maya@example.com',
     permissions: {},
   });
+  vi.mocked(getVaultCatalog).mockResolvedValue(catalogFixture);
   renderApp(<App />, { route: '/tools/local-cert-viewer' });
 
   expect(await screen.findByRole('heading', { name: 'Local Cert Viewer' })).toBeInTheDocument();
@@ -83,6 +84,11 @@ it('renders Local Cert Viewer at its tools route', async () => {
     'data-variant',
     'light',
   );
+
+  const logo = screen.getByRole('link', { name: 'PHO home' });
+  expect(logo).toHaveAttribute('href', '/');
+  await userEvent.click(logo);
+  expect(await screen.findByRole('heading', { name: 'Vault View' })).toBeInTheDocument();
 });
 
 it('renders Certificate Request Generator at its tools route', async () => {

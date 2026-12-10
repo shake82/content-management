@@ -6,14 +6,12 @@ import issueStatus from '../../public/api/secret/issues.json';
 import clusterCatalog from '../../public/api/secret/k8scatalog.json';
 import { getJson } from '../api/apiClient';
 import { getCurrentUser } from '../api/userApi';
-import { getVaultCatalog } from '../api/vaultApi';
 import { catalogFixture } from '../test/fixtures';
 import { renderApp } from '../test/render';
 import { App } from './App';
 
 vi.mock('../api/apiClient', () => ({ getJson: vi.fn() }));
 vi.mock('../api/userApi', () => ({ getCurrentUser: vi.fn() }));
-vi.mock('../api/vaultApi', () => ({ getVaultCatalog: vi.fn() }));
 
 const user = { name: 'Maya Chen', email: 'maya@example.com', permissions: {} };
 
@@ -22,14 +20,15 @@ function HistoryControls() {
   return <button onClick={() => navigate(-1)}>Go back</button>;
 }
 
-it('shares one startup issue request across both menus and keeps it when navigating the cluster catalog', async () => {
+it('loads startup data once in StrictMode and reuses the cluster catalog during navigation', async () => {
   vi.mocked(getCurrentUser).mockResolvedValue(user);
-  vi.mocked(getVaultCatalog).mockResolvedValue(catalogFixture);
   vi.mocked(getJson)
     .mockClear()
-    .mockImplementation(async (url) =>
-      url === '/secret/issues.json' ? issueStatus : clusterCatalog,
-    );
+    .mockImplementation(async (url) => {
+      if (url === '/secret/issues.json') return issueStatus;
+      if (url === '/secret/vaultcatalog.json') return catalogFixture;
+      return clusterCatalog;
+    });
   renderApp(
     <>
       <App />
@@ -59,7 +58,10 @@ it('shares one startup issue request across both menus and keeps it when navigat
     expect(link.parentElement).toHaveStyle('--indicator-color: var(--mantine-color-red-filled)');
     expect(link.parentElement?.querySelector('.mantine-Indicator-indicator')).toBeInTheDocument();
   }
-  expect(getJson).toHaveBeenCalledExactlyOnceWith('/secret/issues.json');
+  expect(getJson).toHaveBeenCalledTimes(2);
+  expect(getJson).toHaveBeenCalledWith('/secret/issues.json');
+  expect(getJson).toHaveBeenCalledWith('/secret/vaultcatalog.json');
+  expect(getCurrentUser).toHaveBeenCalledOnce();
 
   await interaction.click(
     within(screen.getByRole('banner')).getByRole('link', { name: 'Cluster View' }),
@@ -93,7 +95,7 @@ it('shares one startup issue request across both menus and keeps it when navigat
   expect(
     screen.getAllByRole('link', { name: 'Cluster View', description: clusterDescription }),
   ).toHaveLength(2);
-  expect(getJson).toHaveBeenCalledTimes(2);
+  expect(getJson).toHaveBeenCalledTimes(3);
   expect(getJson).toHaveBeenCalledWith('/secret/k8scatalog.json');
 });
 

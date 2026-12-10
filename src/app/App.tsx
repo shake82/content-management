@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-import { useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { getIssueStatus, type IssueStatus } from '../api/issueStatusApi';
 import { AppLayout } from '../components/layout/AppLayout';
 import { RouteErrorBoundary } from '../components/feedback/RouteErrorBoundary';
@@ -58,12 +58,7 @@ function AppRoutes({ issueStatus }: { issueStatus?: IssueStatus }) {
 }
 
 export function App() {
-  const issueStatusRequest = useRef<Promise<IssueStatus> | null>(null);
-  const { data: issueStatus } = useApi(() => {
-    // Reuse the startup request when StrictMode reruns effects.
-    issueStatusRequest.current ??= getIssueStatus();
-    return issueStatusRequest.current;
-  });
+  const { data: issueStatus } = useApi(getIssueStatus);
 
   return (
     <CurrentUserProvider>

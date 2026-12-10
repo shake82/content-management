@@ -1,4 +1,5 @@
 import { Box, Burger, Group, Text } from '@mantine/core';
+import { Link } from 'react-router-dom';
 import type { IssueStatus } from '../../api/issueStatusApi';
 import { navigationBreakpoint } from '../../app/navigation';
 import { CurrentUser } from '../../features/user/CurrentUser';
@@ -23,7 +24,9 @@ export function AppHeader({ mobileOpened, onMobileToggle, issueStatus }: AppHead
           size="sm"
           aria-label="Toggle navigation"
         />
-        <img className="app-brand-icon" src="/elis-vault-icon-readable.svg" alt="ELIS vault" />
+        <Link className="app-brand-link" to="/" aria-label="PHO home">
+          <img className="app-brand-icon" src="/elis-vault-icon-readable.svg" alt="ELIS vault" />
+        </Link>
         <Box>
           <Text fw={700} c="white" lh={1.1}>
             PHO

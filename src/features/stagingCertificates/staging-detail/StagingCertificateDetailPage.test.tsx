@@ -1,4 +1,4 @@
-import { cleanup, screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, expect, it, vi } from 'vitest';
@@ -34,7 +34,8 @@ beforeEach(() => {
   vi.mocked(generateKeyStore).mockReset();
 });
 
-it('loads a path-based staging certificate, completes a pending request, and handles missing keys', async () => {
+it('loads a path-based staging certificate and completes a pending request', async () => {
+  const user = userEvent.setup();
   vi.mocked(getStagingCertificateDetail).mockResolvedValue({
     hasMissingKeyStore: true,
     certificateRequestInfo: {
@@ -80,21 +81,17 @@ it('loads a path-based staging certificate, completes a pending request, and han
   expect(screen.queryByRole('textbox', { name: 'Search key entries' })).not.toBeInTheDocument();
   expect(screen.queryByRole('radiogroup', { name: 'Filter key entries' })).not.toBeInTheDocument();
 
-  await userEvent.click(screen.getByRole('button', { name: 'Upload Certificate' }));
+  await user.click(screen.getByRole('button', { name: 'Upload Certificate' }));
   const uploadDialog = await screen.findByRole('dialog', { name: 'Complete certificate request' });
   const uploadSubmit = within(uploadDialog).getByRole('button', { name: 'Upload Certificate' });
-  await userEvent.click(uploadSubmit);
+  await user.click(uploadSubmit);
   expect(await within(uploadDialog).findByText('New Certificate is required.')).toBeInTheDocument();
 
-  await userEvent.type(
-    within(uploadDialog).getByRole('textbox', { name: 'New Certificate' }),
-    '-----BEGIN CERTIFICATE-----',
-  );
-  await userEvent.type(
-    within(uploadDialog).getByRole('textbox', { name: 'Parent Chain' }),
-    '-----BEGIN CERTIFICATE-----parent',
-  );
-  await userEvent.click(uploadSubmit);
+  await user.click(within(uploadDialog).getByRole('textbox', { name: 'New Certificate' }));
+  await user.paste('-----BEGIN CERTIFICATE-----');
+  await user.click(within(uploadDialog).getByRole('textbox', { name: 'Parent Chain' }));
+  await user.paste('-----BEGIN CERTIFICATE-----parent');
+  await user.click(uploadSubmit);
 
   await waitFor(() =>
     expect(completeCertificateRequest).toHaveBeenCalledWith('apps/prod/payments', {
@@ -103,15 +100,19 @@ it('loads a path-based staging certificate, completes a pending request, and han
     }),
   );
   await waitFor(() => expect(getStagingCertificateDetail).toHaveBeenCalledTimes(2));
+});
 
-  cleanup();
-  renderDetail('/staging');
+it('shows an error when the route lacks a staging certificate key', async () => {
+  await act(async () => {
+    renderDetail('/staging');
+  });
   expect(
     screen.getByText('A staging certificate key is required to view details.'),
   ).toBeInTheDocument();
 });
 
 it('shows new request and generate keystore actions when no request is pending', async () => {
+  const user = userEvent.setup();
   vi.mocked(getStagingCertificateDetail).mockResolvedValue({
     hasMissingKeyStore: true,
     certificateRequestInfo: null,
@@ -148,17 +149,15 @@ it('shows new request and generate keystore actions when no request is pending',
   renderDetail('/staging/apps/prod/payments');
 
   expect(await screen.findByRole('heading', { name: 'apps/prod/payments' })).toBeInTheDocument();
-  await userEvent.click(screen.getByRole('button', { name: 'Generate Keystore' }));
+  await user.click(screen.getByRole('button', { name: 'Generate Keystore' }));
   const generateDialog = await screen.findByRole('dialog', { name: 'Generate keystore' });
   const generateSubmit = within(generateDialog).getByRole('button', { name: 'Generate' });
-  await userEvent.click(generateSubmit);
+  await user.click(generateSubmit);
   expect(await within(generateDialog).findByText('Parent Chain is required.')).toBeInTheDocument();
 
-  await userEvent.type(
-    within(generateDialog).getByRole('textbox', { name: 'Parent Chain' }),
-    '-----BEGIN CERTIFICATE-----parent',
-  );
-  await userEvent.click(generateSubmit);
+  await user.click(within(generateDialog).getByRole('textbox', { name: 'Parent Chain' }));
+  await user.paste('-----BEGIN CERTIFICATE-----parent');
+  await user.click(generateSubmit);
 
   await waitFor(() =>
     expect(generateKeyStore).toHaveBeenCalledWith(
@@ -168,11 +167,11 @@ it('shows new request and generate keystore actions when no request is pending',
   );
   await waitFor(() => expect(getStagingCertificateDetail).toHaveBeenCalledTimes(2));
 
-  await userEvent.click(screen.getByRole('button', { name: 'New' }));
+  await user.click(screen.getByRole('button', { name: 'New' }));
   expect(await screen.findByLabelText('Certificate subjects')).toHaveTextContent(
     'CN=apps/prod/payments',
   );
-  await userEvent.click(screen.getByRole('button', { name: 'Generate request' }));
+  await user.click(screen.getByRole('button', { name: 'Generate request' }));
 
   await waitFor(() =>
     expect(createStagingCertificate).toHaveBeenCalledWith({

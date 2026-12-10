@@ -1,24 +1,37 @@
-import { useCallback, useEffect, useRef, useState, type DependencyList } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type DependencyList,
+} from 'react';
 import type { ApiState } from '../api/apiState';
 
 export function useApi<T>(
   request: () => Promise<T>,
   dependencies: DependencyList = [],
 ): ApiState<T> {
-  const requestRef = useRef(request);
+  const runRequest = useEffectEvent(request);
+  const lastRequest = useRef<{ inputs: DependencyList; promise: Promise<T> } | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<Omit<ApiState<T>, 'refetch'>>({ status: 'idle' });
-
-  useEffect(() => {
-    requestRef.current = request;
-  }, [request]);
 
   useEffect(() => {
     let active = true;
     setState((previous) => ({ ...previous, status: 'loading', error: undefined }));
 
-    requestRef
-      .current()
+    const inputs = [attempt, ...dependencies];
+    const previous = lastRequest.current;
+    // StrictMode replays effects with the same inputs. New inputs or a retry start a new request.
+    const sameInputs =
+      previous &&
+      previous.inputs.length === inputs.length &&
+      inputs.every((input, index) => Object.is(input, previous.inputs[index]));
+    const current = sameInputs ? previous : { inputs, promise: runRequest() };
+    lastRequest.current = current;
+
+    current.promise
       .then((data) => {
         if (active) setState({ status: 'success', data });
       })
