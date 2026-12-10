@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import { renderApp } from '../../../test/render';
@@ -22,19 +22,17 @@ it('renders defaults, manages ordered subjects, validates CN, and submits normal
   expect(screen.getByRole('alert')).toHaveTextContent('Add at least one Common Name');
   expect(onSubmit).not.toHaveBeenCalled();
 
-  await userEvent.type(
-    screen.getByRole('textbox', { name: 'Subject value' }),
-    'service.example.gov',
-  );
+  fireEvent.change(screen.getByRole('textbox', { name: 'Subject value' }), {
+    target: { value: 'service.example.gov' },
+  });
   await userEvent.click(screen.getByRole('button', { name: 'Add subject' }));
   expect(subjects.textContent?.indexOf('CN=service.example.gov')).toBeLessThan(
     subjects.textContent?.indexOf('OU=Devices') ?? 0,
   );
 
-  await userEvent.type(
-    screen.getByRole('textbox', { name: 'Alternate DNS subjects' }),
-    'api.example.gov\n\n www.example.gov ',
-  );
+  fireEvent.change(screen.getByRole('textbox', { name: 'Alternate DNS subjects' }), {
+    target: { value: 'api.example.gov\n\n www.example.gov ' },
+  });
   await userEvent.click(screen.getByRole('button', { name: 'Generate request' }));
   expect(onSubmit).toHaveBeenCalledWith({
     subject:

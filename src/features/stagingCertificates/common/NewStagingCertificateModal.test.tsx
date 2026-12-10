@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { createStagingCertificate } from '../../../api/stagingCertificateApi';
@@ -21,15 +21,13 @@ it('submits the reusable certificate request fields and keeps validation behavio
     screen.getByText('Add at least one Common Name (CN) before generating the request.'),
   ).toBeInTheDocument();
 
-  await userEvent.type(
-    screen.getByRole('textbox', { name: 'Subject value' }),
-    'payments.example.gov',
-  );
+  fireEvent.change(screen.getByRole('textbox', { name: 'Subject value' }), {
+    target: { value: 'payments.example.gov' },
+  });
   await userEvent.click(screen.getByRole('button', { name: 'Add subject' }));
-  await userEvent.type(
-    screen.getByRole('textbox', { name: 'Alternate DNS subjects' }),
-    'api.example.gov',
-  );
+  fireEvent.change(screen.getByRole('textbox', { name: 'Alternate DNS subjects' }), {
+    target: { value: 'api.example.gov' },
+  });
   await userEvent.click(screen.getByRole('button', { name: 'Generate request' }));
 
   await waitFor(() =>

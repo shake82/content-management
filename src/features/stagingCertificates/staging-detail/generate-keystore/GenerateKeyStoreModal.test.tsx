@@ -12,6 +12,7 @@ beforeEach(() => {
 });
 
 it('requires a parent chain when needed, trims it on submit, and reports success', async () => {
+  const user = userEvent.setup();
   const close = vi.fn();
   const success = vi.fn();
   vi.mocked(generateKeyStore).mockResolvedValue({
@@ -29,14 +30,12 @@ it('requires a parent chain when needed, trims it on submit, and reports success
     />,
   );
 
-  await userEvent.click(screen.getByRole('button', { name: 'Generate' }));
+  await user.click(screen.getByRole('button', { name: 'Generate' }));
   expect(screen.getByText('Parent Chain is required.')).toBeInTheDocument();
 
-  await userEvent.type(
-    screen.getByRole('textbox', { name: 'Parent Chain' }),
-    '  -----BEGIN CERTIFICATE-----parent  ',
-  );
-  await userEvent.click(screen.getByRole('button', { name: 'Generate' }));
+  await user.click(screen.getByRole('textbox', { name: 'Parent Chain' }));
+  await user.paste('  -----BEGIN CERTIFICATE-----parent  ');
+  await user.click(screen.getByRole('button', { name: 'Generate' }));
 
   await waitFor(() =>
     expect(generateKeyStore).toHaveBeenCalledWith(

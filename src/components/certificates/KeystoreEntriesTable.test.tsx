@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderApp } from '../../test/render';
 import { parsedSecretFixture } from '../../features/tools/localCertViewer/localCertViewerTestFixture';
@@ -27,10 +27,9 @@ it('supports entries with a null certificate list', async () => {
   };
   renderApp(<KeystoreEntriesTable entries={[entry]} />);
 
-  await userEvent.type(
-    screen.getByRole('textbox', { name: 'Search key entries' }),
-    'certificate-free',
-  );
+  fireEvent.change(screen.getByRole('textbox', { name: 'Search key entries' }), {
+    target: { value: 'certificate-free' },
+  });
   expect(screen.getByText('certificate-free-entry')).toBeInTheDocument();
 
   await userEvent.click(screen.getByRole('button', { name: 'Expand certificate-free-entry' }));

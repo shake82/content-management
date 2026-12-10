@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { beforeEach, expect, it, vi } from 'vitest';
@@ -12,7 +12,7 @@ beforeEach(() => {
   });
 });
 
-it('edits PEM content from typing, clipboard, and selected file', async () => {
+it('edits PEM content directly, via clipboard, and from a selected file', async () => {
   const change = vi.fn();
   const file = new File(['file certificate'], 'cert.pem', { type: 'application/x-pem-file' });
   function Harness() {
@@ -32,8 +32,10 @@ it('edits PEM content from typing, clipboard, and selected file', async () => {
 
   renderApp(<Harness />);
 
-  await userEvent.type(screen.getByRole('textbox', { name: 'New Certificate' }), 'typed');
-  expect(change).toHaveBeenCalledWith('typed');
+  fireEvent.change(screen.getByRole('textbox', { name: 'New Certificate' }), {
+    target: { value: 'edited certificate' },
+  });
+  expect(change).toHaveBeenCalledWith('edited certificate');
 
   await userEvent.click(
     screen.getByRole('button', { name: 'Paste New Certificate from clipboard' }),

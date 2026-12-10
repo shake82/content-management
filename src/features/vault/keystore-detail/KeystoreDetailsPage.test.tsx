@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
 import { vi } from 'vitest';
@@ -223,19 +223,18 @@ it('searches key entries by certificate name, serial number, and subject', async
 
   const search = screen.getByRole('textbox', { name: 'Search key entries' });
 
-  await userEvent.type(search, 'Leaf');
+  fireEvent.change(search, { target: { value: 'Leaf' } });
   expect(screen.getByText('kp1')).toBeInTheDocument();
   expect(screen.queryByText('cert1')).not.toBeInTheDocument();
 
   await userEvent.click(screen.getByRole('button', { name: 'Clear search' }));
   expect(search).toHaveValue('');
   expect(screen.getByText('3 of 3 entries')).toBeInTheDocument();
-  await userEvent.type(search, '0x01');
+  fireEvent.change(search, { target: { value: '0x01' } });
   expect(screen.getByText('cert1')).toBeInTheDocument();
   expect(screen.queryByText('kp1')).not.toBeInTheDocument();
 
-  await userEvent.clear(search);
-  await userEvent.type(search, 'CN=ROOT');
+  fireEvent.change(search, { target: { value: 'CN=ROOT' } });
   expect(screen.getByText('kp1')).toBeInTheDocument();
   expect(screen.queryByText('cert1')).not.toBeInTheDocument();
   expect(screen.getByText('1 of 3 entries')).toBeInTheDocument();
@@ -343,7 +342,7 @@ it('searches and filters comparisons and returns to keystore details', async () 
   const search = screen.getByRole('textbox', { name: 'Search key entries' });
   expect(screen.getByText('2 of 2 entries')).toBeInTheDocument();
 
-  await userEvent.type(search, 'Stable Certificate');
+  fireEvent.change(search, { target: { value: 'Stable Certificate' } });
   expect(screen.getByText('unchanged-entry')).toBeInTheDocument();
   expect(screen.queryByText('cert1')).not.toBeInTheDocument();
   expect(screen.getByText('1 of 2 entries')).toBeInTheDocument();

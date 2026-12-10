@@ -11,7 +11,8 @@
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix --max-warnings 0",
     "test": "vitest run --coverage",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepush-check": "npm run format && npm run lint:fix && npm run test"
   },
   "dependencies": {
     "@mantine/core": "9.6.1",

@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import { clusterCatalogFixture } from '../../test/fixtures';
@@ -77,7 +77,9 @@ it('filters each catalog level and clears the query when navigating between leve
   renderApp(<ClusterViewPage />, { route: '/cluster' });
   const user = userEvent.setup();
 
-  await user.type(screen.getByRole('textbox', { name: 'Filter namespaces' }), '  HIGH  ');
+  fireEvent.change(screen.getByRole('textbox', { name: 'Filter namespaces' }), {
+    target: { value: '  HIGH  ' },
+  });
   expect(screen.getByText('1 visible')).toBeInTheDocument();
   expect(screen.queryByRole('link', { name: 'shared-services' })).not.toBeInTheDocument();
   expect(
@@ -89,7 +91,7 @@ it('filters each catalog level and clears the query when navigating between leve
   expect(secretFilter).toHaveValue('');
   expect(screen.getByText('2 visible')).toBeInTheDocument();
 
-  await user.type(secretFilter, 'UNKNOWN');
+  fireEvent.change(secretFilter, { target: { value: 'UNKNOWN' } });
   expect(screen.getByRole('link', { name: 'service-config' })).toBeInTheDocument();
   expect(screen.queryByRole('link', { name: 'test-secret' })).not.toBeInTheDocument();
   expect(
@@ -98,7 +100,7 @@ it('filters each catalog level and clears the query when navigating between leve
 
   await user.click(screen.getByRole('button', { name: 'Clear filter' }));
   expect(screen.getByText('2 visible')).toBeInTheDocument();
-  await user.type(secretFilter, 'missing');
+  fireEvent.change(secretFilter, { target: { value: 'missing' } });
   expect(screen.getByText('No results match “missing”.')).toBeInTheDocument();
 
   await user.click(

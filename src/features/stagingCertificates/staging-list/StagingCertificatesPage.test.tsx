@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { renderApp } from '../../../test/render';
@@ -35,11 +35,9 @@ it('renders keys with client-side filtering, paging, visible status loading, and
   expect(screen.getByRole('link', { name: 'apps/prod/cert-16' })).toBeInTheDocument();
   expect(useRenderedStagingCertificateStatuses).toHaveBeenLastCalledWith(['apps/prod/cert-16']);
 
-  await userEvent.clear(screen.getByRole('textbox', { name: 'Filter staging certificates' }));
-  await userEvent.type(
-    screen.getByRole('textbox', { name: 'Filter staging certificates' }),
-    'cert-3',
-  );
+  fireEvent.change(screen.getByRole('textbox', { name: 'Filter staging certificates' }), {
+    target: { value: 'cert-3' },
+  });
   expect(screen.getByRole('link', { name: 'apps/prod/cert-3' })).toBeInTheDocument();
   expect(screen.queryByRole('link', { name: 'apps/prod/cert-16' })).not.toBeInTheDocument();
 

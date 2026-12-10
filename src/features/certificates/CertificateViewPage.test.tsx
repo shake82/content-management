@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { renderApp } from '../../test/render';
@@ -25,7 +25,7 @@ it('renders the catalog and updates API paging and search inputs', async () => {
   expect(useCertificateCatalog).toHaveBeenLastCalledWith(0, 15, '');
 
   const search = screen.getByRole('textbox', { name: 'Search certificates' });
-  await userEvent.type(search, 'payments');
+  fireEvent.change(search, { target: { value: 'payments' } });
   expect(search).toHaveValue('payments');
   expect(useCertificateCatalog).toHaveBeenLastCalledWith(0, 15, '');
   await waitFor(() => expect(useCertificateCatalog).toHaveBeenLastCalledWith(0, 15, 'payments'));

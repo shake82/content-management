@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { renderApp } from '../../test/render';
@@ -12,7 +12,7 @@ it('reports and displays the current filter value', async () => {
   renderApp(<Harness />);
 
   const input = screen.getByRole('textbox', { name: 'Filter folders and records' });
-  await userEvent.type(input, 'platform');
+  fireEvent.change(input, { target: { value: 'platform' } });
   expect(input).toHaveValue('platform');
 
   await userEvent.click(screen.getByRole('button', { name: 'Clear filter' }));
